@@ -9,3 +9,13 @@ One line per decision: date — decision — why.
 - 2026-12-13 — Matching by city for now; real distance with PostGIS in Phase 4.
 - 2026-12-13 — Approval, membership, sponsored flags and payment status change only on the server — users can't grant themselves status or fake payments.
 - 2026-12-13 — Payment provider not chosen yet — decided in Phase 6 with a lawyer; Canopy never holds client money itself.
+- 2026-12-13 — Hebrew at /he with its own root layout (`<html lang="he" dir="rtl">`), English at / — each page is right-to-left or left-to-right from the first byte, and search engines see two clean addresses (hreflang links both).
+- 2026-12-13 — All landing copy in `src/lib/i18n.ts` (English + Hebrew side by side) — one place to edit words; a test checks both languages have the same pieces.
+- 2026-12-13 — Heebo (bundled, @fontsource-variable/heebo) for Hebrew letters, Inter for Latin — Inter has no Hebrew; Heebo is clean and close to Inter in feel.
+- 2026-12-13 — Hebrew headlines get looser letter spacing than English — tight negative tracking hurts Hebrew legibility.
+- 2026-12-13 — Nav shows "Join the waitlist" and a language switch, not "Log in / Sign up" from the canvas — there are no accounts until Phase 2.
+- 2026-12-13 — Light/dark switch from the canvas left out of Phase 1 — CLAUDE.md asks for a light site; can return later.
+- 2026-12-13 — "Creatives, get your stage" card merged into the waitlist card — Phase 1 has no apply flow yet; every call to action goes to the waitlist.
+- 2026-12-13 — Waitlist stores the visitor's language (migration 0002) — so the thank-you email can be sent in the same language.
+- 2026-12-13 — Photo spots only ask for files that exist in public/photos — no broken requests before photos arrive.
+- 2026-12-13 — Vercel Analytics added (cookie-free) — simple, privacy-friendly visit counts.

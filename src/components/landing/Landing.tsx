@@ -1,0 +1,255 @@
+import Link from 'next/link';
+import { Logo } from '@/components/Logo';
+import { RoleRotator } from '@/components/RoleRotator';
+import { CountUp } from '@/components/CountUp';
+import { WaitlistForm } from '@/components/WaitlistForm';
+import { CATEGORIES, CATEGORY_GROUPS } from '@/lib/categories';
+import { CATEGORY_NAMES_HE } from '@/lib/categoryNamesHe';
+import { DICTS, type Brief, type Locale } from '@/lib/i18n';
+import { shortName, toSegments } from '@/lib/sentence';
+import { Photo } from './Photo';
+import { photoUrl } from './photoUrl';
+import { SidesTabs } from './SidesTabs';
+import { WeddingCarousel } from './WeddingCarousel';
+import { FeatureCarousel } from './FeatureCarousel';
+
+// Where each floating brief sits in the hero. Logical start/end, so Hebrew mirrors them.
+const BRIEF_SPOTS = [
+  { pos: 'start-[7%] top-[40px]', delay: '-1s', width: 'w-[300px]' },
+  { pos: 'end-[4%] top-[150px]', delay: '-3s', width: 'w-[270px]' },
+  { pos: 'start-[20%] bottom-[110px]', delay: '-5s', width: 'w-[330px]' },
+  { pos: 'end-[12%] bottom-[60px]', delay: '-2s', width: 'w-[320px]' },
+  { pos: 'end-[36%] bottom-[4px]', delay: '-4s', width: 'w-[290px]' },
+];
+
+const TINTS = ['#D9D4CC', '#CFD6DD', '#E4D7CF', '#CFD8CF', '#E3DBF5', '#F0E2C8', '#F2C9C4', '#D7E3D2'];
+
+const TRUST_ICONS = [
+  'M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z',
+  'M4 12a8 8 0 0114-5.3M20 12a8 8 0 01-14 5.3M18 3v4h-4M6 21v-4h4',
+  'M12 7v5l3 2M12 21a9 9 0 110-18 9 9 0 010 18z',
+  'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3z',
+];
+
+const CREW = [
+  { i: 'NB', bg: '#F4D9C6', fg: '#6B3F22' },
+  { i: 'LK', bg: '#D7E3D2', fg: '#2F4A28' },
+  { i: 'AR', bg: '#E3DBF5', fg: '#45366E' },
+];
+
+function BriefCard({ b }: { b: Brief }) {
+  return (
+    <div className="lift rounded-[18px] bg-card px-6 py-5 text-start shadow-[0_6px_24px_rgb(0_0_0/0.06)]">
+      <div className="flex items-center gap-2.5 text-[15px]">
+        <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full text-[12px] font-semibold" style={{ background: b.tint, color: b.ink }}>{b.initials}</span>
+        <span>{b.who}{b.meta && <span className="text-muted"> · {b.meta}</span>}</span>
+      </div>
+      <p className="mt-3 text-[16px] leading-snug">
+        {toSegments(b.parts).map((s, i) => <span key={i} className={s.muted ? 'text-muted' : ''}>{s.text}</span>)}
+      </p>
+    </div>
+  );
+}
+
+const Arrow = ({ size = 22 }: { size?: number }) => (
+  <svg className="arw rtl:-scale-x-100" width={size} height={(size * 14) / 22} viewBox="0 0 22 14" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M1 7h18M14 2l5 5-5 5" /></svg>
+);
+
+export function Landing({ locale }: { locale: Locale }) {
+  const t = DICTS[locale];
+  const rtl = locale === 'he';
+  const name = (slug: string, en: string) => (rtl ? CATEGORY_NAMES_HE[slug] ?? en : shortName(en));
+  const half = Math.ceil(CATEGORIES.length / 2);
+  const rows = [CATEGORIES.slice(0, half), CATEGORIES.slice(half)];
+
+  return (
+    <div className="overflow-x-clip">
+      {/* Sticky frosted nav */}
+      <div className="sticky top-0 z-50 flex justify-center px-4 pt-4 md:px-6 md:pt-5">
+        <nav className="flex w-full max-w-[1080px] items-center justify-between gap-4 rounded-full bg-[rgb(228_228_228/0.72)] py-2.5 pe-2.5 ps-6 shadow-[0_8px_30px_rgb(0_0_0/0.06)] backdrop-blur-xl backdrop-saturate-150 md:py-3 md:pe-3 md:ps-8">
+          <Link href={rtl ? '/he' : '/'} aria-label="Canopy" dir="ltr"><Logo /></Link>
+          <div className="flex items-center gap-5 text-[16px] md:gap-8 md:text-[17px]">
+            <a className="nl hidden md:inline" href="#how">{t.nav.how}</a>
+            <a className="nl hidden md:inline" href="#join">{t.nav.pros}</a>
+            <Link className="nl" href={rtl ? '/' : '/he'} hrefLang={rtl ? 'en' : 'he'} lang={rtl ? 'en' : 'he'} aria-label={t.nav.otherLabel}>{t.nav.other}</Link>
+            <a className="press glow rounded-full bg-ink px-5 py-3 font-medium text-white md:px-7 md:py-3.5" href="#join">
+              <span className="md:hidden">{t.nav.joinShort}</span><span className="hidden md:inline">{t.nav.join}</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      {/* Hero */}
+      <section className="relative flex min-h-[640px] flex-col items-center justify-center px-6 py-24 text-center md:h-[900px] md:py-0">
+        <Photo src={photoUrl('hero-left.jpg')} color="#D9D4CC" label={t.hero.photo} className="absolute start-0 top-[300px] hidden h-[520px] w-[260px] rounded-e-[20px] lg:block" />
+        <Photo src={photoUrl('hero-right.jpg')} color="#CFD6DD" label={t.hero.photo} className="absolute end-0 top-[420px] hidden h-[480px] w-[220px] rounded-s-[20px] lg:block" />
+        {t.briefs.map((b, i) => (
+          <div key={b.who} className={`anim-bob absolute hidden xl:block ${BRIEF_SPOTS[i].pos}`} style={{ animationDelay: BRIEF_SPOTS[i].delay }}>
+            <div className={BRIEF_SPOTS[i].width}><BriefCard b={b} /></div>
+          </div>
+        ))}
+        <h1 className="anim-rise m-0 max-w-[900px] text-[44px] font-medium leading-[1.04] tracking-[-0.035em] md:text-[76px]">{t.hero.title}</h1>
+        <div className="anim-rise cta mt-14 flex flex-wrap items-center justify-center gap-4 text-[22px] md:text-[26px]" style={{ animationDelay: '0.15s' }}>
+          <span className="text-muted">{t.hero.before}</span>
+          <RoleRotator roles={t.hero.roles} />
+          <span className="text-muted">{t.hero.after}</span>
+          <a href="#join" aria-label={t.hero.arrow} className="inline-flex">
+            <svg className="arw rtl:-scale-x-100" width="40" height="24" viewBox="0 0 40 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M2 12h34M26 3l10 9-10 9" /></svg>
+          </a>
+        </div>
+      </section>
+
+      {/* Count-up stats + cities */}
+      <section className="reveal mx-auto max-w-[1180px] px-6 pb-10 pt-24 text-center md:pt-40">
+        <h2 className="mx-auto max-w-[980px] text-[40px] font-medium leading-[1.04] tracking-[-0.035em] md:text-[72px]">
+          {t.stats.before}{rtl ? '' : ' '}<span className="text-[#9B7FD4]"><CountUp to={CATEGORIES.length} /></span> {t.stats.after}
+        </h2>
+        <div className="mt-10 flex flex-wrap justify-center gap-3">
+          {[
+            { v: <CountUp to={CATEGORY_GROUPS.length} />, l: t.stats.categories },
+            { v: <CountUp to={48} suffix={rtl ? '' : 'h'} />, l: t.stats.paid, suffix: rtl ? ' שעות' : '' },
+            { v: '1', l: t.stats.room },
+          ].map((s) => (
+            <div key={s.l} className="min-w-[120px] rounded-2xl bg-card px-7 py-4">
+              <div className="text-[26px] font-medium">{s.v}{s.suffix}</div>
+              <div className="mt-0.5 text-[13px] text-muted">{s.l}</div>
+            </div>
+          ))}
+        </div>
+        <p className="mb-5 mt-[72px] text-[14px] text-muted">{t.stats.launching}</p>
+        <div className="marquee-mask" dir="ltr">
+          <div className="marquee">
+            {[...t.stats.cities, ...t.stats.cities].map((c, i) => <span key={i} dir="auto" aria-hidden={i >= t.stats.cities.length} className="whitespace-nowrap pe-16 text-[22px] text-muted">{c}</span>)}
+          </div>
+        </div>
+      </section>
+
+      {/* Category rows, opposite directions, 90 s a loop, pause on hover */}
+      <section className="py-20" aria-label={t.stats.categoriesLabel}>
+        <div className="marquee-mask flex flex-col gap-6" dir="ltr">
+          {rows.map((row, r) => (
+            <div key={r} className={`marquee ${r ? 'reverse' : ''}`}>
+              {[...row, ...row].map((c, i) => (
+                <span key={i} aria-hidden={i >= row.length} className="flex items-center gap-4 whitespace-nowrap pe-12">
+                  <span className="size-[52px] shrink-0 rounded-xl" style={{ background: TINTS[(i + r * 3) % TINTS.length] }} />
+                  <span dir="auto" className="text-[28px] tracking-[-0.02em]">{name(c.slug, c.name)}</span>
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Every side of the day */}
+      <section id="how" className="mx-auto max-w-[1180px] scroll-mt-28 px-6 pb-10 pt-20 md:pt-[120px]">
+        <p className="reveal m-0 text-[17px] text-muted">{t.sides.eyebrow}</p>
+        <h2 className="mb-10 mt-3 text-[40px] font-medium leading-[1.05] tracking-[-0.03em] md:text-[56px]">{t.sides.title}</h2>
+        <SidesTabs tabs={t.sides.tabs} />
+      </section>
+
+      {/* Three steps */}
+      <section className="mx-auto max-w-[1180px] px-6 py-20">
+        <div className="grid gap-6 md:grid-cols-3">
+          {t.steps.map((s) => (
+            <div key={s.n} className="lift min-w-0 rounded-[28px] bg-card p-10">
+              <div className="text-[15px] text-muted">{s.n}</div>
+              <h3 className="mb-3 mt-[60px] text-[30px] font-medium tracking-[-0.02em]">{s.title}</h3>
+              <p className="m-0 text-[17px] leading-normal text-muted">{s.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 3D wedding carousel with crew credits */}
+      <section className="overflow-hidden px-6 pb-10 pt-[120px]">
+        <div className="reveal mx-auto max-w-[1180px] text-center">
+          <p className="m-0 text-[17px] text-muted">{t.weddings.eyebrow}</p>
+          <h2 className="mt-3 text-[40px] font-medium leading-[1.05] tracking-[-0.03em] md:text-[56px]">{t.weddings.title}</h2>
+        </div>
+        <WeddingCarousel items={t.weddings.items} photos={t.weddings.items.map((_, i) => photoUrl(`wedding-${i + 1}.jpg`))} rtl={rtl} prevLabel={t.weddings.prev} nextLabel={t.weddings.next} photoLabel={t.hero.photo} />
+      </section>
+
+      {/* Features carousel */}
+      <section className="mx-auto max-w-[1180px] overflow-hidden px-6 pb-[120px] pt-[100px]">
+        <FeatureCarousel f={t.features} rtl={rtl} />
+      </section>
+
+      {/* Event room preview (night section) */}
+      <section className="bg-night px-6 py-[140px] text-center text-[#F5F5F7]">
+        <p className="m-0 text-[19px] text-[#A1A1A6]">{t.room.eyebrow}</p>
+        <h2 className="mx-auto mb-16 mt-3.5 max-w-[900px] text-[40px] font-medium leading-[1.04] tracking-[-0.035em] md:text-[64px]">{t.room.title}</h2>
+        <div className="lift mx-auto flex max-w-[1000px] flex-wrap gap-8 rounded-[28px] bg-night-2 p-6 text-start md:p-8">
+          <div className="min-w-0 flex-[2_1_400px]">
+            <div className="mb-4 text-[15px] text-[#A1A1A6]">{t.room.header}</div>
+            {t.room.rows.map(([time, what, who]) => (
+              <div key={time} className="flex gap-5 border-t border-white/[0.08] py-4 text-[16px] md:text-[17px]">
+                <span className="w-[60px] shrink-0 text-[#A1A1A6]">{time}</span>
+                <span className="flex-1">{what}</span>
+                <span className="text-[#A1A1A6]">{who}</span>
+              </div>
+            ))}
+          </div>
+          <div className="flex min-w-0 flex-[1_1_240px] flex-col gap-3">
+            <div className="rounded-[18px] bg-[#2C2C2E] p-5">
+              <div className="text-[14px] text-[#A1A1A6]">{t.room.crew}</div>
+              <div className="mt-3 flex" dir="ltr">
+                {CREW.map((c, i) => (
+                  <span key={c.i} className={`inline-flex size-9 items-center justify-center rounded-full border-2 border-[#2C2C2E] text-[12px] font-semibold ${i ? '-ml-2' : ''}`} style={{ background: c.bg, color: c.fg }}>{c.i}</span>
+                ))}
+                <span className="-ml-2 inline-flex size-9 items-center justify-center rounded-full border-2 border-[#2C2C2E] bg-[#3A3A3C] text-[12px]">+5</span>
+              </div>
+            </div>
+            <div className="rounded-[18px] bg-[#2C2C2E] p-5">
+              <div className="text-[14px] text-[#A1A1A6]">{t.room.payments}</div>
+              <div className="mt-2.5 text-[17px]">{t.room.held}</div>
+              <div className="mt-3 h-1.5 rounded-[3px] bg-[#3A3A3C]"><div className="h-full w-[40%] rounded-[3px] bg-[#C4B0FF]" /></div>
+              <div className="mt-2 text-[13px] text-[#A1A1A6]">{t.room.released}</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Safety promises */}
+      <section className="mx-auto max-w-[1180px] px-6 pb-16 pt-[120px]">
+        <h2 className="reveal mb-12 text-[40px] font-medium tracking-[-0.03em] md:text-[56px]">{t.trust.title}</h2>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {t.trust.items.map((p, i) => (
+            <div key={p.title} className="lift min-w-0 rounded-3xl bg-card p-8">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d={TRUST_ICONS[i]} /></svg>
+              <h3 className="mb-2 mt-7 text-[21px] font-medium">{p.title}</h3>
+              <p className="m-0 text-[16px] leading-normal text-muted">{p.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Waitlist */}
+      <section id="join" className="mx-auto max-w-[1180px] scroll-mt-28 px-6 pb-28 pt-16">
+        <div className="rounded-[36px] bg-card px-6 py-20 text-center md:px-12">
+          <p className="text-[17px] text-muted">{t.join.eyebrow}</p>
+          <h2 className="mb-5 mt-3.5 text-[44px] font-medium tracking-[-0.035em] md:text-[64px]">{t.join.title}</h2>
+          <p className="mx-auto mb-10 max-w-[560px] text-[19px] leading-relaxed text-muted">{t.join.body}</p>
+          <WaitlistForm locale={locale} t={t.join.form} />
+        </div>
+      </section>
+
+      {/* Closing full-width photo that slowly zooms out as it scrolls past */}
+      <section className="relative flex h-[560px] items-end overflow-hidden md:h-[720px]">
+        <Photo src={photoUrl('closing.jpg')} color="#3A3632" label={t.closing.photo} className="zoom absolute inset-0" />
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgb(0_0_0/0)_40%,rgb(0_0_0/0.6)_100%)]" />
+        <div className="reveal relative mx-auto flex w-full max-w-[1180px] flex-wrap items-end justify-between gap-6 px-6 pb-20 text-white">
+          <h2 className="m-0 max-w-[700px] text-[40px] font-medium leading-[1.04] tracking-[-0.035em] md:text-[64px]">{t.closing.title}</h2>
+          <a href="#join" className="press glow cta inline-flex items-center gap-3 rounded-full bg-white px-[30px] py-[18px] text-[18px] font-medium text-ink">
+            {t.closing.cta} <Arrow />
+          </a>
+        </div>
+      </section>
+
+      <footer className="mx-auto flex max-w-[1180px] flex-wrap justify-between gap-4 border-t border-black/[0.08] px-6 pb-12 pt-8 text-[15px] text-muted">
+        <span className="text-ink" dir="ltr"><Logo /></span>
+        <span>{t.footer.launching}</span>
+        <a href="mailto:hi@itscanopy.com" dir="ltr">hi@itscanopy.com</a>
+      </footer>
+    </div>
+  );
+}

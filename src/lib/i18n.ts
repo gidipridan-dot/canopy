@@ -1,0 +1,256 @@
+// All landing-page words, in English and Hebrew. One place to edit copy.
+// Sentence-style briefs: `parts` alternate fact / connecting word / fact…; connecting words show in grey.
+
+export type Locale = 'en' | 'he';
+export const LOCALES: Locale[] = ['en', 'he'];
+export const dirOf = (l: Locale) => (l === 'he' ? 'rtl' : 'ltr');
+export const homeOf = (l: Locale) => (l === 'he' ? '/he' : '/');
+
+export type Brief = { who: string; meta?: string; initials: string; tint: string; ink: string; parts: string[] };
+export type SideTab = { label: string; title: string; points: string[]; chipA: string; chipAMeta: string; chipB: string; chipBMeta: string };
+
+const en = {
+  meta: {
+    title: 'Canopy — couples, venues and creatives under one canopy',
+    description: 'One place to find, book and run the whole crew of a wedding. Launching in Tel Aviv.',
+  },
+  nav: { how: 'How it works', pros: 'For pros', join: 'Join the waitlist', joinShort: 'Join', other: 'עברית', otherLabel: 'הצג את האתר בעברית' },
+  hero: {
+    title: 'Bringing Couples, Venues and Creatives Under One Canopy',
+    before: 'Find the perfect',
+    after: 'here',
+    roles: ['Wedding Photographer', 'DJ', 'Venue', 'Event Producer', 'Florist', 'Videographer', 'Bar Team'],
+    arrow: 'Join the waitlist',
+    photo: 'Wedding photo',
+  },
+  briefs: [
+    { who: 'Maya & Tom', initials: 'MT', tint: '#F4D9C6', ink: '#6B3F22', parts: ['Wedding Photographer', 'needed in', 'Tel Aviv', 'on', '06/12.'] },
+    { who: 'Port Loft', meta: 'Venue', initials: 'PL', tint: '#D7E3D2', ink: '#2F4A28', parts: ['Saturday 14/09', 'just opened for', 'bookings.'] },
+    { who: 'Noa Ben-David', meta: 'Event Producer', initials: 'NB', tint: '#E3DBF5', ink: '#45366E', parts: ['DJ', 'needed in', 'Jaffa', 'on', '18/10.'] },
+    { who: 'Lior Katz', meta: 'Photographer, Director', initials: 'LK', tint: '#F5E3B8', ink: '#5C4510', parts: ['Super 8 Filmmaker', 'needed for a', 'garden wedding.'] },
+    { who: 'Dana & Shai', initials: 'DS', tint: '#F2C9C4', ink: '#6A2A22', parts: ['Florist', 'needed in', 'Caesarea', 'on', '02/11.'] },
+  ] as Brief[],
+  stats: {
+    before: 'One canopy for',
+    after: 'kinds of wedding pros',
+    categories: 'Categories',
+    paid: 'To get paid',
+    room: 'Room for the whole day',
+    launching: 'Launching in',
+    cities: ['Tel Aviv', 'Jaffa', 'Herzliya', 'Caesarea', 'Jerusalem', 'Haifa', 'The Sharon', 'Then: Italy', 'Greece', 'Portugal'],
+    categoriesLabel: 'Categories',
+  },
+  sides: {
+    eyebrow: 'One canopy. Everyone on it.',
+    title: 'Built for every side of the day.',
+    tabs: [
+      { label: 'Couples', title: 'Your whole team, in one place.', points: ['A curated team that has worked together before', 'One budget, one timeline, one chat', 'Payments held safely until delivery'], chipA: 'Photographer · Lior K.', chipAMeta: 'Booked', chipB: 'DJ · 3 offers', chipBMeta: 'Compare' },
+      { label: 'Producers', title: 'Your back office, finally.', points: ['Build a crew in minutes', 'Live run sheets and call times', 'Pay the whole crew in one tap'], chipA: 'Crew for 06/12', chipAMeta: '8 / 8 confirmed', chipB: 'Crew payouts', chipBMeta: 'Ready' },
+      { label: 'Venues', title: 'Fill your open dates.', points: ['Couples who match your venue', 'A calendar that sells open dates', 'Manage your preferred vendors'], chipA: 'Saturday 14/09', chipAMeta: '3 requests', chipB: 'Preferred vendors', chipBMeta: '12' },
+      { label: 'Creatives', title: 'Your stage, and your next job.', points: ['A portfolio made for weddings', 'Briefs from couples and producers', 'Paid within 48 hours of the event'], chipA: 'New brief · Jaffa', chipAMeta: '18/10', chipB: 'Payout', chipBMeta: 'Sent' },
+    ] as SideTab[],
+  },
+  steps: [
+    { n: '01', title: 'Post your date', body: 'Tell us the day, the place and the feel. Matching pros apply.' },
+    { n: '02', title: 'Build your team', body: 'Pick a crew that has worked together before. Book in one tap.' },
+    { n: '03', title: 'Run the day', body: 'One event room for the run sheet, the crew and every payment.' },
+  ],
+  weddings: {
+    eyebrow: 'Real weddings',
+    title: 'Every frame, credited to its crew.',
+    prev: 'Previous wedding',
+    next: 'Next wedding',
+    items: [
+      { title: 'Maya & Tom · Jaffa Port', credit: 'Lior Katz · Photographer, Director' },
+      { title: 'Garden wedding · the Sharon', credit: 'Amit Rosen · Super 8 film' },
+      { title: 'Mizrahi night · Port Loft', credit: 'DJ Noa B. · DJ' },
+      { title: 'Wild florals · Caesarea', credit: 'Yael Studio · Florist' },
+      { title: 'Rooftop · Tel Aviv', credit: 'Shira Mor · Photographer' },
+    ],
+  },
+  features: {
+    eyebrow: 'Features',
+    title: 'A do-it-all app for the whole day.',
+    tabs: ['Smart posts', 'Event room', 'Payments', 'Briefs'],
+    smart: { post: 'Looking for a photographer in Tel Aviv 10–15 March', chips: ['Photographer', 'Tel Aviv', '10–15 Mar'], free: '14 pros are free then', title: 'Smart posts', body: 'Write it the way you would say it. Canopy finds who is free.' },
+    room: { rows: [['Crew call', '15:00'], ['Chuppah', '19:30'], ['First dance', '20:15']], title: 'Event room', body: 'One run sheet for the whole crew, live.' },
+    pay: { held: 'Held for you', amount: '₪6,600', who: 'Maya & Tom', date: '06/12', title: 'Protected payments', body: 'Deposits held safely. Pros paid within 48 hours.' },
+    brief: { parts: ['Second Shooter', 'needed in', 'Caesarea', 'on', '02/11'], rate: '₪2,500/day', cta: "I'm available", title: 'Briefs', body: 'Jobs from couples and producers, matched to your calendar.' },
+  },
+  room: {
+    eyebrow: 'The event room',
+    title: 'Everyone on the same page. Down to the minute.',
+    header: 'Maya & Tom · Saturday 06/12 · Run sheet',
+    rows: [
+      ['15:00', 'Crew call · Venue load-in', 'Producer'],
+      ['16:30', 'Getting ready · Bride', 'Photo + Film'],
+      ['18:00', 'Reception opens', 'Bar · DJ'],
+      ['19:30', 'Chuppah', 'Everyone'],
+      ['20:15', 'First dance', 'DJ · Film'],
+    ],
+    crew: 'Crew',
+    payments: 'Payments',
+    held: 'Deposits held safely',
+    released: 'Released to the crew after the event',
+  },
+  trust: {
+    title: 'Safer for everyone.',
+    items: [
+      { title: 'Protected payments', body: 'Deposits are held until the work is delivered.' },
+      { title: 'Replacement guarantee', body: 'If a booked pro cancels, we find one of the same level.' },
+      { title: 'Paid in 48 hours', body: 'Pros get paid right after the event. No chasing.' },
+      { title: 'Verified reviews', body: 'Only couples who booked here can leave a review.' },
+    ],
+  },
+  join: {
+    eyebrow: 'Photographers, DJs, producers, venues, florists, crew, and couples',
+    title: 'Be first under the canopy.',
+    body: 'We are opening in Tel Aviv with a curated roster. Join the waitlist and we will reach out before launch.',
+    form: {
+      who: 'Who are you?',
+      options: { couple: "We're getting married", pro: "I'm a creative or crew", producer: "I'm a producer or planner", venue: 'I run a venue' },
+      email: 'Email',
+      emailPh: 'you@example.com',
+      city: 'City',
+      cityPh: 'City (optional)',
+      submit: 'Join the waitlist',
+      pending: 'Joining…',
+    },
+  },
+  closing: { title: 'Every wedding deserves a great crew.', cta: 'Join the waitlist', photo: 'Full-width wedding photo' },
+  footer: { launching: 'Launching in Tel Aviv · Coming worldwide' },
+};
+
+export type Dict = typeof en;
+
+const he: Dict = {
+  meta: {
+    title: 'Canopy — זוגות, מקומות אירוע ויוצרים תחת חופה אחת',
+    description: 'מקום אחד למצוא, להזמין ולנהל את כל הצוות של החתונה. עולים לאוויר בתל אביב.',
+  },
+  nav: { how: 'איך זה עובד', pros: 'לאנשי מקצוע', join: 'הצטרפו לרשימת ההמתנה', joinShort: 'הצטרפו', other: 'English', otherLabel: 'View the site in English' },
+  hero: {
+    title: 'מביאים זוגות, מקומות אירוע ויוצרים תחת חופה אחת',
+    before: 'כאן תמצאו',
+    after: 'מושלם',
+    roles: ['צלם חתונות', 'די־ג׳יי', 'מקום לאירוע', 'מפיק אירועים', 'מעצב פרחים', 'צלם וידאו', 'צוות בר'],
+    arrow: 'הצטרפו לרשימת ההמתנה',
+    photo: 'תמונה מחתונה',
+  },
+  briefs: [
+    { who: 'מאיה ותום', initials: 'מת', tint: '#F4D9C6', ink: '#6B3F22', parts: ['צלם/ת חתונות', 'דרוש/ה ב', 'תל אביב', 'ב־', '06/12.'] },
+    { who: 'פורט לופט', meta: 'מקום אירוע', initials: 'פל', tint: '#D7E3D2', ink: '#2F4A28', parts: ['שבת 14/09', 'נפתחה', 'להזמנות.'] },
+    { who: 'נועה בן־דוד', meta: 'מפיקת אירועים', initials: 'נב', tint: '#E3DBF5', ink: '#45366E', parts: ['די־ג׳יי', 'דרוש/ה ב', 'יפו', 'ב־', '18/10.'] },
+    { who: 'ליאור כץ', meta: 'צלם ובמאי', initials: 'לכ', tint: '#F5E3B8', ink: '#5C4510', parts: ['צלם/ת סופר 8', 'דרוש/ה ל', 'חתונה בגן.'] },
+    { who: 'דנה ושי', initials: 'דש', tint: '#F2C9C4', ink: '#6A2A22', parts: ['מעצב/ת פרחים', 'דרוש/ה ב', 'קיסריה', 'ב־', '02/11.'] },
+  ],
+  stats: {
+    before: 'חופה אחת ל־',
+    after: 'סוגים של אנשי מקצוע לחתונה',
+    categories: 'קטגוריות',
+    paid: 'עד שמקבלים תשלום',
+    room: 'חדר אחד לכל היום',
+    launching: 'איפה מתחילים',
+    cities: ['תל אביב', 'יפו', 'הרצליה', 'קיסריה', 'ירושלים', 'חיפה', 'השרון', 'ואחר כך: איטליה', 'יוון', 'פורטוגל'],
+    categoriesLabel: 'קטגוריות',
+  },
+  sides: {
+    eyebrow: 'חופה אחת. כולם מתחתיה.',
+    title: 'בנוי לכל מי שעושה את היום.',
+    tabs: [
+      { label: 'זוגות', title: 'כל הצוות שלכם, במקום אחד.', points: ['צוות נבחר שכבר עבד יחד', 'תקציב אחד, לוח זמנים אחד, צ׳אט אחד', 'התשלום מוחזק בבטחה עד המסירה'], chipA: 'צלם · ליאור כ.', chipAMeta: 'הוזמן', chipB: 'די־ג׳יי · 3 הצעות', chipBMeta: 'השוואה' },
+      { label: 'מפיקים', title: 'סוף סוף, משרד אחורי אמיתי.', points: ['בונים צוות בכמה דקות', 'לוח זמנים חי ושעות הגעה', 'משלמים לכל הצוות בלחיצה אחת'], chipA: 'צוות ל־06/12', chipAMeta: '8 / 8 אישרו', chipB: 'תשלומים לצוות', chipBMeta: 'מוכן' },
+      { label: 'מקומות אירוע', title: 'ממלאים את התאריכים הפנויים.', points: ['זוגות שמתאימים למקום שלכם', 'יומן שמוכר תאריכים פנויים', 'ניהול ספקים מועדפים'], chipA: 'שבת 14/09', chipAMeta: '3 פניות', chipB: 'ספקים מועדפים', chipBMeta: '12' },
+      { label: 'יוצרים', title: 'הבמה שלכם, והעבודה הבאה.', points: ['תיק עבודות שנבנה לחתונות', 'בריפים מזוגות וממפיקים', 'תשלום תוך 48 שעות מהאירוע'], chipA: 'בריף חדש · יפו', chipAMeta: '18/10', chipB: 'תשלום', chipBMeta: 'נשלח' },
+    ],
+  },
+  steps: [
+    { n: '01', title: 'מפרסמים את התאריך', body: 'מספרים לנו מתי, איפה ובאיזו אווירה. אנשי מקצוע מתאימים פונים אליכם.' },
+    { n: '02', title: 'בונים את הצוות', body: 'בוחרים צוות שכבר עבד יחד. מזמינים בלחיצה אחת.' },
+    { n: '03', title: 'מנהלים את היום', body: 'חדר אירוע אחד ללוח הזמנים, לצוות ולכל התשלומים.' },
+  ],
+  weddings: {
+    eyebrow: 'חתונות אמיתיות',
+    title: 'כל פריים, עם הקרדיט לצוות שלו.',
+    prev: 'החתונה הקודמת',
+    next: 'החתונה הבאה',
+    items: [
+      { title: 'מאיה ותום · נמל יפו', credit: 'ליאור כץ · צלם ובמאי' },
+      { title: 'חתונה בגן · השרון', credit: 'עמית רוזן · סרט סופר 8' },
+      { title: 'לילה מזרחי · פורט לופט', credit: 'נועה ב. · די־ג׳יי' },
+      { title: 'פרחי בר · קיסריה', credit: 'יעל סטודיו · עיצוב פרחים' },
+      { title: 'על הגג · תל אביב', credit: 'שירה מור · צלמת' },
+    ],
+  },
+  features: {
+    eyebrow: 'מה יש בפנים',
+    title: 'אפליקציה אחת שעושה את כל היום.',
+    tabs: ['פוסטים חכמים', 'חדר האירוע', 'תשלומים', 'בריפים'],
+    smart: { post: 'מחפשים צלם בתל אביב 10–15 במרץ', chips: ['צלם/ת', 'תל אביב', '10–15/03'], free: '14 אנשי מקצוע פנויים בתאריכים האלה', title: 'פוסטים חכמים', body: 'כותבים כמו שמדברים. Canopy מוצאת מי פנוי.' },
+    room: { rows: [['הגעת צוות', '15:00'], ['חופה', '19:30'], ['ריקוד ראשון', '20:15']], title: 'חדר האירוע', body: 'לוח זמנים אחד לכל הצוות, בזמן אמת.' },
+    pay: { held: 'מוחזק עבורך', amount: '₪6,600', who: 'מאיה ותום', date: '06/12', title: 'תשלומים מוגנים', body: 'המקדמות מוחזקות בבטחה. אנשי המקצוע מקבלים תשלום תוך 48 שעות.' },
+    brief: { parts: ['צלם/ת שני/ה', 'דרוש/ה ב', 'קיסריה', 'ב־', '02/11'], rate: '₪2,500 ליום', cta: 'אני פנוי/ה', title: 'בריפים', body: 'עבודות מזוגות וממפיקים, לפי היומן שלך.' },
+  },
+  room: {
+    eyebrow: 'חדר האירוע',
+    title: 'כולם באותו עמוד. עד הדקה.',
+    header: 'מאיה ותום · שבת 06/12 · לוח זמנים',
+    rows: [
+      ['15:00', 'הגעת צוות · הקמה במקום', 'מפיק'],
+      ['16:30', 'התארגנות · כלה', 'סטילס + וידאו'],
+      ['18:00', 'קבלת פנים', 'בר · די־ג׳יי'],
+      ['19:30', 'חופה', 'כולם'],
+      ['20:15', 'ריקוד ראשון', 'די־ג׳יי · וידאו'],
+    ],
+    crew: 'צוות',
+    payments: 'תשלומים',
+    held: 'המקדמות מוחזקות בבטחה',
+    released: 'משתחררות לצוות אחרי האירוע',
+  },
+  trust: {
+    title: 'בטוח יותר לכולם.',
+    items: [
+      { title: 'תשלומים מוגנים', body: 'המקדמה מוחזקת עד שהעבודה נמסרת.' },
+      { title: 'התחייבות להחלפה', body: 'אם איש מקצוע מבטל, נמצא מחליף באותה רמה.' },
+      { title: 'תשלום תוך 48 שעות', body: 'אנשי המקצוע מקבלים תשלום מיד אחרי האירוע. בלי לרדוף.' },
+      { title: 'ביקורות מאומתות', body: 'רק זוגות שהזמינו כאן יכולים לכתוב ביקורת.' },
+    ],
+  },
+  join: {
+    eyebrow: 'צלמים, די־ג׳ייז, מפיקים, מקומות אירוע, מעצבי פרחים, צוותים וזוגות',
+    title: 'היו הראשונים מתחת לחופה.',
+    body: 'אנחנו נפתחים בתל אביב עם נבחרת של אנשי מקצוע. הצטרפו לרשימת ההמתנה ונחזור אליכם לפני ההשקה.',
+    form: {
+      who: 'מי אתם?',
+      options: { couple: 'אנחנו מתחתנים', pro: 'אני יוצר/ת או איש/ת צוות', producer: 'אני מפיק/ה או מתכנן/ת', venue: 'יש לי מקום אירועים' },
+      email: 'אימייל',
+      emailPh: 'you@example.com',
+      city: 'עיר',
+      cityPh: 'עיר (לא חובה)',
+      submit: 'הצטרפו לרשימה',
+      pending: 'מצטרפים…',
+    },
+  },
+  closing: { title: 'כל חתונה ראויה לצוות מעולה.', cta: 'הצטרפו לרשימת ההמתנה', photo: 'תמונת חתונה ברוחב מלא' },
+  footer: { launching: 'עולים לאוויר בתל אביב · ובהמשך בכל העולם' },
+};
+
+export const DICTS: Record<Locale, Dict> = { en, he };
+
+// Server-side messages for the waitlist form.
+export const WAITLIST_MESSAGES: Record<Locale, { badEmail: string; badKind: string; error: string; ok: string; preview: string }> = {
+  en: {
+    badEmail: 'Please enter a valid email.',
+    badKind: 'Please choose who you are.',
+    error: 'Something went wrong. Please try again.',
+    ok: "You're on the list. We'll be in touch before the Tel Aviv launch.",
+    preview: "You're on the list. (Preview mode: not saved yet.)",
+  },
+  he: {
+    badEmail: 'נא להזין כתובת אימייל תקינה.',
+    badKind: 'נא לבחור מי אתם.',
+    error: 'משהו השתבש. נסו שוב בבקשה.',
+    ok: 'נרשמתם לרשימה. ניצור קשר לפני ההשקה בתל אביב.',
+    preview: 'נרשמתם לרשימה. (מצב תצוגה: עוד לא נשמר.)',
+  },
+};

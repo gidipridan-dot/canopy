@@ -2,7 +2,7 @@
 
 /* Canopy design tokens. Keep in sync with CLAUDE.md > Design language. */
 @theme {
-  --font-sans: 'Inter Variable', -apple-system, system-ui, sans-serif;
+  --font-sans: 'Inter Variable', 'Heebo Variable', -apple-system, system-ui, sans-serif;
   --color-paper: #f2f2f2;
   --color-card: #ffffff;
   --color-ink: #111111;
@@ -23,12 +23,21 @@ body { background: var(--color-paper); color: var(--color-ink); }
 
 /* No single word left alone on a headline line. */
 h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+/* Hebrew reads badly with tight negative tracking. */
+[dir='rtl'] h1, [dir='rtl'] h2, [dir='rtl'] h3 { letter-spacing: -0.01em; }
+
+/* Carousel steps: how far apart neighbouring cards sit. */
+:root { --cf-step: 190px; --fc-step: 328px; }
+@media (min-width: 640px) { :root { --fc-step: 368px; } }
+@media (min-width: 768px) { :root { --cf-step: 300px; } }
 
 /* Motion: slow and calm on purpose. */
 @keyframes bob { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-12px) } }
 @keyframes swap { from { opacity: 0; transform: translateY(10px); filter: blur(6px) } to { opacity: 1; transform: none; filter: none } }
 @keyframes rise { from { opacity: 0; transform: translateY(28px) } to { opacity: 1; transform: none } }
 @keyframes marquee { to { transform: translateX(-50%) } }
+@keyframes zoom { from { transform: scale(1.18) } to { transform: scale(1) } }
 @keyframes reveal { from { opacity: 0; transform: translateY(48px); filter: blur(10px) } to { opacity: 1; transform: none; filter: none } }
 
 .anim-bob { animation: bob 11s ease-in-out infinite; }
@@ -42,10 +51,19 @@ h1, h2, h3 { text-wrap: balance; }
 .lift:hover { transform: translateY(-5px); box-shadow: 0 24px 48px rgb(0 0 0 / 0.12); }
 .press { transition: transform 0.2s var(--ease-out-soft); }
 .press:active { transform: scale(0.96); }
+.nl { opacity: 0.6; transition: opacity 0.25s; }
+.nl:hover { opacity: 1; }
+.cta .arw { transition: translate 0.35s var(--ease-out-soft); }
+.cta:hover .arw { translate: 7px; }
+[dir='rtl'] .cta:hover .arw { translate: -7px; }
+.cf { transition: transform 1.3s var(--ease-out-soft), opacity 1.3s; }
+.trk { transition: transform 1.1s var(--ease-out-soft); }
+.fc { transition: transform 1.1s var(--ease-out-soft), opacity 1.1s; }
 .glow { box-shadow: 0 0 0 6px rgb(196 176 255 / 0.35), 0 10px 34px rgb(160 130 255 / 0.45); }
 
 @supports (animation-timeline: view()) {
   .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% cover 42%; }
+  .zoom { animation: zoom linear both; animation-timeline: view(); animation-range: entry 0% exit 0%; }
 }
 
 @media (prefers-reduced-motion: reduce) {

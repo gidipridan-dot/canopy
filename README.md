@@ -44,8 +44,11 @@ The starter code for itscanopy.com: the landing page with a working waitlist, a 
    - In Vercel, choose **Add New → Project**, pick the canopy repo, and add the same keys under Environment Variables. Then deploy.
    - Then go to **Settings → Domains → add itscanopy.com**, and copy the records it shows into your registrar.
 6. **Add your photos.**
-   - Put wedding photos in `public/photos/`, named `hero-left.jpg` (portrait) and `hero-right.jpg` (portrait).
-   - More photo spots come with Phase 1.
+   - Put wedding photos in `public/photos/` with these names:
+     - `hero-left.jpg`, `hero-right.jpg`: portrait, beside the headline
+     - `wedding-1.jpg` … `wedding-5.jpg`: portrait, the 3D "Real weddings" carousel
+     - `closing.jpg`: landscape, the full-width photo at the end
+   - Until a photo is there, its spot shows a soft colour.
 
 ## Commands (Claude Code runs these for you)
 - `npm install` installs everything
