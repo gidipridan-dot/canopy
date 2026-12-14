@@ -68,6 +68,16 @@ const en = {
       { title: 'Rooftop · Tel Aviv', credit: 'Shira Mor · Photographer' },
     ],
   },
+  featured: {
+    eyebrow: 'Meet the crew',
+    title: 'The people who make the day.',
+    name: 'Omri Bar',
+    role: 'Chef · Catering',
+    quote: 'I don’t see catering as just a way to serve food at an event, but as a chance to open an extraordinary restaurant anywhere in the world, even where there is nothing to build on.',
+    body: 'Every event is built from scratch, from the place, the season, the ingredients and the people celebrating. Open fire, traditional techniques and original ways of serving: a one-of-a-kind culinary world that exists in one place, for one night, and stays in memory long after.',
+    instagram: 'chef.omri',
+    photo: 'Omri Bar at work',
+  },
   features: {
     eyebrow: 'Features',
     title: 'A do-it-all app for the whole day.',
@@ -181,6 +191,16 @@ const he: Dict = {
       { title: 'פרחי בר · קיסריה', credit: 'יעל סטודיו · עיצוב פרחים' },
       { title: 'על הגג · תל אביב', credit: 'שירה מור · צלמת' },
     ],
+  },
+  featured: {
+    eyebrow: 'הכירו את הצוות',
+    title: 'האנשים שעושים את היום.',
+    name: 'עמרי בר',
+    role: 'שף · קייטרינג',
+    quote: 'אני לא רואה בקייטרינג שלי רק דרך להגיש אוכל באירוע, אלא הזדמנות להקים מסעדה יוצאת דופן בכל מקום בעולם, גם במקום שאין בו שום תשתית.',
+    body: 'כל אירוע נבנה מאפס, מתוך חיבור לסביבה, לעונתיות, לחומרי הגלם ולאנשים שחוגגים בו. אש גלויה, טכניקות מסורתיות ודרכי הגשה מקוריות: עולם קולינרי חד־פעמי, שקיים במקום אחד, לערב אחד, ומשאיר זיכרון הרבה אחרי שהאירוע נגמר.',
+    instagram: 'chef.omri',
+    photo: 'עמרי בר בעבודה',
   },
   features: {
     eyebrow: 'מה יש בפנים',

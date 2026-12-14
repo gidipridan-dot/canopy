@@ -227,6 +227,35 @@ export function Landing({ locale }: { locale: Locale }) {
         <WeddingCarousel items={t.weddings.items} photos={t.weddings.items.map((_, i) => photoUrl(`wedding-${i + 1}.jpg`))} rtl={rtl} prevLabel={t.weddings.prev} nextLabel={t.weddings.next} photoLabel={t.hero.photo} />
       </section>
 
+      {/* Featured pro: a real member of the crew, in their own words */}
+      <section className="mx-auto max-w-[1180px] px-6 pb-10 pt-[100px]">
+        <div className="reveal mb-10">
+          <p className="m-0 text-[17px] text-muted">{t.featured.eyebrow}</p>
+          <h2 className="mt-3 text-[34px] font-medium leading-[1.05] tracking-[-0.03em] sm:text-[40px] md:text-[56px]">{t.featured.title}</h2>
+        </div>
+        <article className="reveal-step lift spot flex flex-col overflow-hidden rounded-[32px] bg-card md:flex-row">
+          <Photo src={photoUrl('pro-omri-bar.jpg')} color="#E8DCCB" label={t.featured.photo} className="min-h-[320px] md:min-h-[520px] md:w-[44%] md:shrink-0" />
+          <div className="flex flex-col justify-between gap-10 p-8 md:p-12">
+            <div>
+              <div className="flex items-center gap-3">
+                <span className="inline-flex size-11 items-center justify-center rounded-full bg-[#F0E2C8] text-[14px] font-semibold text-[#6B4E22]" aria-hidden="true">{rtl ? 'עב' : 'OB'}</span>
+                <div>
+                  <div className="text-[19px] font-medium">{t.featured.name}</div>
+                  <div className="text-[15px] text-muted">{t.featured.role}</div>
+                </div>
+              </div>
+              <blockquote className="m-0 mt-8 text-[24px] font-medium leading-[1.3] tracking-[-0.015em] md:text-[30px]" style={{ textWrap: 'balance' }}>
+                {t.featured.quote}
+              </blockquote>
+              <p className="mb-0 mt-6 max-w-[560px] text-[17px] leading-relaxed text-muted">{t.featured.body}</p>
+            </div>
+            <a className="nl self-start text-[16px] !opacity-100" href={`https://www.instagram.com/${t.featured.instagram}/`} target="_blank" rel="noopener noreferrer" dir="ltr">
+              <Roll>{`@${t.featured.instagram} ↗`}</Roll>
+            </a>
+          </div>
+        </article>
+      </section>
+
       {/* Features carousel */}
       <section className="mx-auto max-w-[1180px] overflow-hidden px-6 pb-[120px] pt-[100px]">
         <FeatureCarousel f={t.features} rtl={rtl} />
