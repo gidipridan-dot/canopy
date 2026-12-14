@@ -228,32 +228,38 @@ export function Landing({ locale }: { locale: Locale }) {
           <p className="m-0 text-[17px] text-muted">{t.featured.eyebrow}</p>
           <h2 className="mt-3 text-[34px] font-medium leading-[1.05] tracking-[-0.03em] sm:text-[40px] md:text-[56px]">{t.featured.title}</h2>
         </div>
-        <article className="reveal-step lift spot flex flex-col overflow-hidden rounded-[32px] bg-card md:flex-row">
-          <Photo src={photoUrl('pro-omri-bar.jpg')} color="#E8DCCB" label={t.featured.photo} position="50% 22%" className="min-h-[380px] md:min-h-[520px] md:w-[44%] md:shrink-0" />
-          <div className="flex flex-col justify-between gap-10 p-8 md:p-12">
-            <div>
-              <div className="flex items-center gap-3">
-                {(() => {
-                  const face = photoUrl('pro-omri-bar-face.jpg');
-                  return face
-                    ? <span className="size-11 shrink-0 rounded-full bg-cover bg-center" style={{ backgroundImage: `url(${face})` }} aria-hidden="true" />
-                    : <span className="inline-flex size-11 items-center justify-center rounded-full bg-[#F0E2C8] text-[14px] font-semibold text-[#6B4E22]" aria-hidden="true">{rtl ? 'עב' : 'OB'}</span>;
-                })()}
-                <div>
-                  <div className="text-[19px] font-medium">{t.featured.name}</div>
-                  <div className="text-[15px] text-muted">{t.featured.role}</div>
+        <div className="flex flex-col gap-8">
+          {t.featured.pros.map((pro, k) => {
+            const face = photoUrl(`pro-${pro.slug}-face.jpg`);
+            return (
+              <article key={pro.slug} className={`reveal-step lift spot flex flex-col overflow-hidden rounded-[32px] bg-card md:flex-row ${k % 2 ? 'md:flex-row-reverse' : ''}`}>
+                <Photo src={photoUrl(`pro-${pro.slug}.jpg`)} color="#E8DCCB" label={pro.photo} position="50% 22%" className="min-h-[380px] md:min-h-[520px] md:w-[44%] md:shrink-0" />
+                <div className="flex flex-col justify-between gap-10 p-8 md:p-12">
+                  <div>
+                    <div className="flex items-center gap-3">
+                      {face
+                        ? <span className="size-11 shrink-0 rounded-full bg-cover bg-center" style={{ backgroundImage: `url(${face})` }} aria-hidden="true" />
+                        : <span className="inline-flex size-11 items-center justify-center rounded-full bg-[#F0E2C8] text-[14px] font-semibold text-[#6B4E22]" aria-hidden="true">{pro.name.split(' ').map((w) => w[0]).join('').slice(0, 2)}</span>}
+                      <div>
+                        <div className="text-[19px] font-medium">{pro.name}</div>
+                        <div className="text-[15px] text-muted">{pro.role}</div>
+                      </div>
+                    </div>
+                    <blockquote className="m-0 mt-8 text-[24px] font-medium leading-[1.3] tracking-[-0.015em] md:text-[30px]" style={{ textWrap: 'balance' }}>
+                      {pro.quote}
+                    </blockquote>
+                    <p className="mb-0 mt-6 max-w-[560px] text-[17px] leading-relaxed text-muted">{pro.body}</p>
+                  </div>
+                  {pro.instagram && (
+                    <a className="nl self-start text-[16px] !opacity-100" href={`https://www.instagram.com/${pro.instagram}/`} target="_blank" rel="noopener noreferrer" dir="ltr">
+                      <Roll>{`@${pro.instagram} ↗`}</Roll>
+                    </a>
+                  )}
                 </div>
-              </div>
-              <blockquote className="m-0 mt-8 text-[24px] font-medium leading-[1.3] tracking-[-0.015em] md:text-[30px]" style={{ textWrap: 'balance' }}>
-                {t.featured.quote}
-              </blockquote>
-              <p className="mb-0 mt-6 max-w-[560px] text-[17px] leading-relaxed text-muted">{t.featured.body}</p>
-            </div>
-            <a className="nl self-start text-[16px] !opacity-100" href={`https://www.instagram.com/${t.featured.instagram}/`} target="_blank" rel="noopener noreferrer" dir="ltr">
-              <Roll>{`@${t.featured.instagram} ↗`}</Roll>
-            </a>
-          </div>
-        </article>
+              </article>
+            );
+          })}
+        </div>
       </section>
 
       {/* Features carousel */}
