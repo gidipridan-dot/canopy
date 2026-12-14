@@ -1,6 +1,7 @@
 'use server';
 import { createClient } from '@supabase/supabase-js';
 import { WAITLIST_MESSAGES, type Locale } from '@/lib/i18n';
+import { sendThankYou, type Kind } from '@/lib/thankYouEmail';
 
 export type WaitlistState = { ok: boolean; message: string } | null;
 
@@ -31,5 +32,7 @@ export async function joinWaitlist(_prev: WaitlistState, form: FormData): Promis
     console.error('[waitlist]', error.message);
     return { ok: false, message: m.error };
   }
+  // New sign-up (not a repeat): send the thank-you email. A failed email never fails the sign-up.
+  if (!error) await sendThankYou(email, locale, kind as Kind).catch((e) => console.error('[waitlist] email error', e));
   return { ok: true, message: m.ok };
 }

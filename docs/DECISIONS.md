@@ -20,3 +20,4 @@ One line per decision: date — decision — why.
 - 2026-12-13 — Photo spots only ask for files that exist in public/photos — no broken requests before photos arrive.
 - 2026-12-13 — Vercel Analytics added (cookie-free) — simple, privacy-friendly visit counts.
 - 2026-12-14 — Explicit table grants (migration 0003) — the Supabase project doesn't expose new tables automatically; grant only what Phase 1 needs (waitlist insert, categories read), RLS still on.
+- 2026-12-14 — Thank-you email through Resend's HTTP API (no extra package), sent only for new sign-ups, in the visitor's language, tailored to who they are; turned on only by setting RESEND_API_KEY in Vercel, and a failed email never fails the sign-up.
