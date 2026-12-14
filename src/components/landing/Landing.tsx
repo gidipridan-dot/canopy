@@ -253,6 +253,8 @@ export function Landing({ locale }: { locale: Locale }) {
         <div className="flex flex-col gap-8">
           {t.featured.pros.map((pro, k) => {
             const face = photoUrl(`pro-${pro.slug}-face.jpg`);
+            // Optional extra work shots: pro-<slug>-work-1.jpg, -work-2.jpg, -work-3.jpg
+            const work = [1, 2, 3].map((n) => photoUrl(`pro-${pro.slug}-work-${n}.jpg`)).filter((u): u is string => !!u);
             return (
               <article key={pro.slug} className={`reveal-step lift spot flex flex-col overflow-hidden rounded-[32px] bg-card md:flex-row ${k % 2 ? 'md:flex-row-reverse' : ''}`}>
                 <Photo src={photoUrl(`pro-${pro.slug}.jpg`)} color="#E8DCCB" label={pro.photo} position="50% 22%" className="min-h-[380px] md:min-h-[520px] md:w-[44%] md:shrink-0" />
@@ -271,6 +273,13 @@ export function Landing({ locale }: { locale: Locale }) {
                       {pro.quote}
                     </blockquote>
                     <p className="mb-0 mt-6 max-w-[560px] text-[17px] leading-relaxed text-muted">{pro.body}</p>
+                    {work.length > 0 && (
+                      <div className="mt-8 flex gap-3">
+                        {work.map((u) => (
+                          <span key={u} className="lift aspect-[3/4] w-[88px] rounded-2xl bg-cover bg-center shadow-[0_8px_20px_rgb(0_0_0/0.08)] md:w-[104px]" style={{ backgroundImage: `url(${u})` }} aria-hidden="true" />
+                        ))}
+                      </div>
+                    )}
                   </div>
                   {pro.instagram && (
                     <a className="nl self-start text-[16px] !opacity-100" href={`https://www.instagram.com/${pro.instagram}/`} target="_blank" rel="noopener noreferrer" dir="ltr">
