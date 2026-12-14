@@ -32,8 +32,9 @@ const MARQUEE_PX_PER_S = 18;
 const loopSeconds = (words: string[], pxPerChar: number, gap: number) =>
   `${Math.round(words.reduce((n, w) => n + w.length * pxPerChar + gap, 0) / MARQUEE_PX_PER_S)}s`;
 
-// A line icon for each of the 7 category groups, shown in the category rows.
-// Drop a photo at public/photos/cat-<group slug>.jpg (or cat-<role slug>.jpg) and it replaces the icon.
+// Small photos in the category rows (public/photos/tile-1.jpg … tile-14.jpg, from Weddings by FAM).
+// A photo at public/photos/cat-<role slug>.jpg wins for that role. With no photo, a line icon for the role's group shows instead.
+const TILE_COUNT = 14;
 const GROUP_ICONS: Record<string, string> = {
   'planning-and-management': 'M9 4h6v3H9zM7 5.5H5V20h14V5.5h-2M9 13l2 2 4-4',
   'photo-and-video': 'M4 8h3l2-3h6l2 3h3v11H4zM12 16.5a3.5 3.5 0 100-7 3.5 3.5 0 000 7z',
@@ -181,7 +182,7 @@ export function Landing({ locale }: { locale: Locale }) {
               {[...row, ...row].map((c, i) => (
                 <span key={i} aria-hidden={i >= row.length} className="cat flex items-center gap-4 whitespace-nowrap pe-12">
                   {(() => {
-                    const photo = photoUrl(`cat-${c.slug}.jpg`) ?? photoUrl(`cat-${c.groupSlug}.jpg`);
+                    const photo = photoUrl(`cat-${c.slug}.jpg`) ?? photoUrl(`tile-${((i + r * 5) % TILE_COUNT) + 1}.jpg`);
                     return photo ? (
                       <span className="cat-tile size-[60px] shrink-0 rounded-[12px] bg-cover bg-center" style={{ backgroundImage: `url(${photo})` }} />
                     ) : (

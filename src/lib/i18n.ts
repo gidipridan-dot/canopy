@@ -61,11 +61,11 @@ const en = {
     prev: 'Previous wedding',
     next: 'Next wedding',
     items: [
-      { title: 'Maya & Tom · Jaffa Port', credit: 'Lior Katz · Photographer, Director' },
-      { title: 'Garden wedding · the Sharon', credit: 'Amit Rosen · Super 8 film' },
-      { title: 'Mizrahi night · Port Loft', credit: 'DJ Noa B. · DJ' },
-      { title: 'Wild florals · Caesarea', credit: 'Yael Studio · Florist' },
-      { title: 'Rooftop · Tel Aviv', credit: 'Shira Mor · Photographer' },
+      { title: 'Under the veil · Golden hour', credit: 'Weddings by FAM · Photography' },
+      { title: 'The dress, from below', credit: 'Weddings by FAM · Photography' },
+      { title: 'When the party starts', credit: 'Weddings by FAM · Photography' },
+      { title: 'Guests in the garden', credit: 'Weddings by FAM · Photography' },
+      { title: 'Desert, just the two of them', credit: 'Weddings by FAM · Photography' },
     ],
   },
   featured: {
@@ -185,11 +185,11 @@ const he: Dict = {
     prev: 'החתונה הקודמת',
     next: 'החתונה הבאה',
     items: [
-      { title: 'מאיה ותום · נמל יפו', credit: 'ליאור כץ · צלם ובמאי' },
-      { title: 'חתונה בגן · השרון', credit: 'עמית רוזן · סרט סופר 8' },
-      { title: 'לילה מזרחי · פורט לופט', credit: 'נועה ב. · די־ג׳יי' },
-      { title: 'פרחי בר · קיסריה', credit: 'יעל סטודיו · עיצוב פרחים' },
-      { title: 'על הגג · תל אביב', credit: 'שירה מור · צלמת' },
+      { title: 'מתחת להינומה · שעת זהב', credit: 'Weddings by FAM · צילום' },
+      { title: 'השמלה, מלמטה', credit: 'Weddings by FAM · צילום' },
+      { title: 'כשהמסיבה מתחילה', credit: 'Weddings by FAM · צילום' },
+      { title: 'אורחים בגינה', credit: 'Weddings by FAM · צילום' },
+      { title: 'מדבר, רק שניהם', credit: 'Weddings by FAM · צילום' },
     ],
   },
   featured: {
