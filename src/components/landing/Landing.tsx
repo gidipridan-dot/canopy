@@ -19,12 +19,18 @@ import { NavShell } from './NavShell';
 // Where each floating brief sits in the hero. Logical start/end, so Hebrew mirrors them.
 // d = depth: 1 is close to the viewer (sharp, moves most), lower is further back (softer, moves less).
 const BRIEF_SPOTS = [
-  { pos: 'start-[7%] top-[40px]', width: 'w-[300px]', d: 0.45, blur: '2.5px', dur: '19s', delay: '-4s', enter: '0.9s' },
-  { pos: 'end-[4%] top-[150px]', width: 'w-[270px]', d: 0.3, blur: '3px', dur: '23s', delay: '-11s', enter: '1.2s' },
-  { pos: 'start-[20%] bottom-[110px]', width: 'w-[330px]', d: 1, blur: '1px', dur: '17s', delay: '-2s', enter: '0.6s' },
-  { pos: 'end-[12%] bottom-[60px]', width: 'w-[320px]', d: 0.8, blur: '1.5px', dur: '21s', delay: '-8s', enter: '0.75s' },
-  { pos: 'end-[36%] bottom-[4px]', width: 'w-[290px]', d: 0.6, blur: '2px', dur: '25s', delay: '-15s', enter: '1.05s' },
+  { pos: 'start-[7%] top-[40px]', width: 'w-[300px]', d: 0.45, blur: '2.5px', dur: '26s', delay: '-4s', enter: '0.9s' },
+  { pos: 'end-[4%] top-[150px]', width: 'w-[270px]', d: 0.3, blur: '3px', dur: '31s', delay: '-11s', enter: '1.2s' },
+  { pos: 'start-[20%] bottom-[110px]', width: 'w-[330px]', d: 1, blur: '1px', dur: '24s', delay: '-2s', enter: '0.6s' },
+  { pos: 'end-[12%] bottom-[60px]', width: 'w-[320px]', d: 0.8, blur: '1.5px', dur: '28s', delay: '-8s', enter: '0.75s' },
+  { pos: 'end-[36%] bottom-[4px]', width: 'w-[290px]', d: 0.6, blur: '2px', dur: '34s', delay: '-15s', enter: '1.05s' },
 ];
+
+// Marquee speed in pixels per second: slow enough to read every name as it passes.
+const MARQUEE_PX_PER_S = 18;
+// A loop's length is estimated from the text, so every row drifts at the same calm pace however long it is.
+const loopSeconds = (words: string[], pxPerChar: number, gap: number) =>
+  `${Math.round(words.reduce((n, w) => n + w.length * pxPerChar + gap, 0) / MARQUEE_PX_PER_S)}s`;
 
 const TINTS = ['#D9D4CC', '#CFD6DD', '#E4D7CF', '#CFD8CF', '#E3DBF5', '#F0E2C8', '#F2C9C4', '#D7E3D2'];
 
@@ -141,17 +147,17 @@ export function Landing({ locale }: { locale: Locale }) {
         </div>
         <p className="mb-5 mt-[72px] text-[14px] text-muted">{t.stats.launching}</p>
         <div className="marquee-mask" dir="ltr">
-          <div className="marquee">
+          <div className="marquee" style={{ animationDuration: loopSeconds(t.stats.cities, 11, 64) }}>
             {[...t.stats.cities, ...t.stats.cities].map((c, i) => <span key={i} dir="auto" aria-hidden={i >= t.stats.cities.length} className="whitespace-nowrap pe-16 text-[22px] text-muted">{c}</span>)}
           </div>
         </div>
       </section>
 
-      {/* Category rows, opposite directions, 90 s a loop, pause on hover */}
+      {/* Category rows, opposite directions, slow drift, pause on hover */}
       <section className="py-20" aria-label={t.stats.categoriesLabel}>
         <div className="marquee-mask flex flex-col gap-6" dir="ltr">
           {rows.map((row, r) => (
-            <div key={r} className={`marquee ${r ? 'reverse' : ''}`}>
+            <div key={r} className={`marquee ${r ? 'reverse' : ''}`} style={{ animationDuration: loopSeconds(row.map((c) => name(c.slug, c.name)), 15, 116) }}>
               {[...row, ...row].map((c, i) => (
                 <span key={i} aria-hidden={i >= row.length} className="cat flex items-center gap-4 whitespace-nowrap pe-12">
                   <span className="cat-tile size-[52px] shrink-0 rounded-xl" style={{ background: TINTS[(i + r * 3) % TINTS.length] }} />
