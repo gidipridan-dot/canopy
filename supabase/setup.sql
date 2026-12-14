@@ -367,3 +367,9 @@ insert into public.categories (slug, name, group_slug, group_name, sort_order) v
   ('hotel-accommodation-coordinator', 'Hotel / Accommodation Coordinator', 'guests-and-logistics', 'Guests & Logistics', 65),
   ('favors-and-welcome-bags', 'Favors & Welcome Bags', 'guests-and-logistics', 'Guests & Logistics', 66)
 on conflict (slug) do update set name = excluded.name, group_slug = excluded.group_slug, group_name = excluded.group_name, sort_order = excluded.sort_order;
+
+-- Phase 1: this project was created with "expose new tables automatically" off,
+-- so the website's public key needs explicit permission. RLS policies still decide which rows.
+grant usage on schema public to anon, authenticated;
+grant insert on public.waitlist to anon, authenticated;
+grant select on public.categories to anon, authenticated;

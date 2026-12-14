@@ -19,3 +19,4 @@ One line per decision: date — decision — why.
 - 2026-12-13 — Waitlist stores the visitor's language (migration 0002) — so the thank-you email can be sent in the same language.
 - 2026-12-13 — Photo spots only ask for files that exist in public/photos — no broken requests before photos arrive.
 - 2026-12-13 — Vercel Analytics added (cookie-free) — simple, privacy-friendly visit counts.
+- 2026-12-14 — Explicit table grants (migration 0003) — the Supabase project doesn't expose new tables automatically; grant only what Phase 1 needs (waitlist insert, categories read), RLS still on.
