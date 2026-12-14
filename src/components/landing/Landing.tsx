@@ -13,6 +13,7 @@ import { photoUrl } from './photoUrl';
 import { SidesTabs } from './SidesTabs';
 import { WeddingCarousel } from './WeddingCarousel';
 import { ToolkitTabs } from './ToolkitTabs';
+import { Availability } from './Availability';
 import { Showcase } from './Showcase';
 import { Quotes } from './Quotes';
 
@@ -281,6 +282,11 @@ export function Landing({ locale }: { locale: Locale }) {
             );
           })}
         </div>
+      </section>
+
+      {/* Pick a date, see who is free: no more "is the date open?" messages */}
+      <section id="availability" className="mx-auto max-w-[1180px] scroll-mt-28 px-6 pb-10 pt-[100px]">
+        <Availability a={t.available} rtl={rtl} />
       </section>
 
       {/* Features: a do-it-all app, for couples and for pros */}
