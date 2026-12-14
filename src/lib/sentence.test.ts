@@ -29,7 +29,9 @@ describe('copy', () => {
     expect(he.briefs.length).toBe(en.briefs.length);
     expect(he.sides.tabs.length).toBe(en.sides.tabs.length);
     expect(he.weddings.items.length).toBe(en.weddings.items.length);
-    expect(he.features.tabs.length).toBe(en.features.tabs.length);
+    expect(he.toolkit.tabs.length).toBe(en.toolkit.tabs.length);
+    expect(he.toolkit.post.checks.length).toBe(en.toolkit.post.checks.length);
+    expect(he.quotes.items.length).toBe(en.quotes.items.length);
     expect(he.hero.roles.length).toBe(en.hero.roles.length);
   });
 

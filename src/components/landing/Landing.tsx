@@ -12,7 +12,12 @@ import { Photo } from './Photo';
 import { photoUrl } from './photoUrl';
 import { SidesTabs } from './SidesTabs';
 import { WeddingCarousel } from './WeddingCarousel';
-import { FeatureCarousel } from './FeatureCarousel';
+import { ToolkitTabs } from './ToolkitTabs';
+import { Showcase } from './Showcase';
+import { Quotes } from './Quotes';
+
+// Sample quotes show on preview links only, never on the live site, until Gidi has real ones.
+const SHOW_SAMPLE_QUOTES = process.env.VERCEL_ENV !== 'production';
 import { HeroDepth } from './HeroDepth';
 import { Interactions } from './Interactions';
 import { NavShell } from './NavShell';
@@ -179,6 +184,8 @@ export function Landing({ locale }: { locale: Locale }) {
         </div>
       </section>
 
+      <Showcase s={t.showcase} />
+
       {/* Category rows, opposite directions, slow drift, pause on hover */}
       <section className="py-20" aria-label={t.stats.categoriesLabel}>
         <div className="marquee-mask flex flex-col gap-6" dir="ltr">
@@ -273,9 +280,9 @@ export function Landing({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      {/* Features carousel */}
-      <section className="mx-auto max-w-[1180px] overflow-hidden px-6 pb-[120px] pt-[100px]">
-        <FeatureCarousel f={t.features} rtl={rtl} />
+      {/* Features: a do-it-all app, for couples and for pros */}
+      <section className="mx-auto max-w-[1180px] px-6 pb-[120px] pt-[100px]">
+        <ToolkitTabs t={t.toolkit} />
       </section>
 
       {/* Event room preview (night section) */}
@@ -326,6 +333,8 @@ export function Landing({ locale }: { locale: Locale }) {
           ))}
         </div>
       </section>
+
+      {SHOW_SAMPLE_QUOTES && <Quotes q={t.quotes} />}
 
       {/* Waitlist */}
       <section id="join" className="mx-auto max-w-[1180px] scroll-mt-28 px-6 pb-28 pt-16">
