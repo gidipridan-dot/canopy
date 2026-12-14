@@ -154,13 +154,16 @@ export function Landing({ locale }: { locale: Locale }) {
         })}
         <div className="depth relative z-20 flex flex-col items-center" style={{ '--d': -0.12 } as React.CSSProperties}>
           <h1 className="anim-rise m-0 max-w-[900px] text-[36px] font-medium leading-[1.04] tracking-[-0.035em] sm:text-[48px] md:text-[76px]">{t.hero.title}</h1>
-          <div className="anim-rise cta mt-14 flex flex-wrap items-center justify-center gap-4 text-[22px] md:text-[26px]" style={{ animationDelay: '0.25s' }}>
+          <div className="anim-rise cta mt-14 flex flex-col items-center justify-center gap-4 sm:flex-row sm:flex-wrap text-[22px] md:text-[26px]" style={{ animationDelay: '0.25s' }}>
             <span className="text-muted">{t.hero.before}</span>
             <RoleRotator roles={t.hero.roles} />
-            <span className="text-muted">{t.hero.after}</span>
-            <a href="#join" aria-label={t.hero.arrow} className="inline-flex">
-              <svg className="arw rtl:-scale-x-100" width="40" height="24" viewBox="0 0 40 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M2 12h34M26 3l10 9-10 9" /></svg>
-            </a>
+            {/* On a phone the line stacks, so a long role never pushes words off screen */}
+            <span className="inline-flex items-center gap-4">
+              <span className="text-muted">{t.hero.after}</span>
+              <a href="#join" aria-label={t.hero.arrow} className="inline-flex">
+                <svg className="arw rtl:-scale-x-100" width="40" height="24" viewBox="0 0 40 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M2 12h34M26 3l10 9-10 9" /></svg>
+              </a>
+            </span>
           </div>
         </div>
       </HeroDepth>
@@ -170,13 +173,13 @@ export function Landing({ locale }: { locale: Locale }) {
         <h2 className="mx-auto max-w-[980px] text-[34px] font-medium sm:text-[40px] leading-[1.04] tracking-[-0.035em] md:text-[72px]">
           {t.stats.before}{rtl ? '' : ' '}<span className="text-[#9B7FD4]"><CountUp to={CATEGORIES.length} /></span> {t.stats.after}
         </h2>
-        <div className="mt-10 flex flex-wrap justify-center gap-3">
+        <div className="mx-auto mt-10 grid max-w-[420px] grid-cols-3 gap-2.5 sm:flex sm:max-w-none sm:flex-wrap sm:justify-center sm:gap-3">
           {[
             { v: <CountUp to={CATEGORY_GROUPS.length} />, l: t.stats.categories },
             { v: <CountUp to={48} suffix={rtl ? '' : 'h'} />, l: t.stats.paid, suffix: rtl ? ' שעות' : '' },
             { v: '1', l: t.stats.room },
           ].map((s) => (
-            <div key={s.l} className="min-w-[120px] rounded-2xl bg-card px-7 py-4">
+            <div key={s.l} className="min-w-0 rounded-2xl bg-card px-3 py-4 sm:min-w-[120px] sm:px-7">
               <div className="text-[26px] font-medium">{s.v}{s.suffix}</div>
               <div className="mt-0.5 text-[13px] text-muted">{s.l}</div>
             </div>

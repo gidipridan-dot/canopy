@@ -27,7 +27,7 @@ export function WaitlistForm({ locale, t }: { locale: Locale; t: Dict['join']['f
       <div className="flex flex-col gap-3 sm:flex-row">
         <label className="sr-only" htmlFor="email">{t.email}</label>
         <input id="email" name="email" type="email" required autoComplete="email" placeholder={t.emailPh} dir="ltr"
-          className="h-14 flex-1 rounded-full border border-black/10 bg-white px-6 text-[17px] outline-none transition-[border-color,box-shadow] duration-500 focus:border-violet focus:shadow-[0_0_0_5px_rgb(201_180_255/0.35)] rtl:text-right" />
+          className="h-14 rounded-full sm:flex-1 border border-black/10 bg-white px-6 text-[17px] outline-none transition-[border-color,box-shadow] duration-500 focus:border-violet focus:shadow-[0_0_0_5px_rgb(201_180_255/0.35)] rtl:text-right" />
         <label className="sr-only" htmlFor="city">{t.city}</label>
         <input id="city" name="city" placeholder={t.cityPh} dir="auto" autoComplete="address-level2"
           className="h-14 rounded-full border border-black/10 bg-white px-6 text-[17px] outline-none transition-[border-color,box-shadow] duration-500 focus:border-violet focus:shadow-[0_0_0_5px_rgb(201_180_255/0.35)] sm:w-48" />
