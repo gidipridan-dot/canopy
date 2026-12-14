@@ -36,3 +36,5 @@ One line per decision: date — decision — why.
 - 2026-12-14 — Favicon set from the canopy mark (white on ink): favicon.ico, icon.svg, apple-touch-icon, 192/512 and maskable icons, web manifest, paper theme colour; share images og-en.jpg / og-he.jpg (1200×630) for WhatsApp, Facebook and X.
 - 2026-12-14 — Omri Bar's photo (from Gidi): cropped to him for the crew card, plus a tight face crop for his avatar.
 - 2026-12-14 — Crew section holds a list of pros (i18n featured.pros); second pro Itay Silberstein, DJ, bio expanded from Gidi's one line without invented facts. Cards alternate photo side. Photos: public/photos/pro-<slug>.jpg and pro-<slug>-face.jpg.
+- 2026-12-14 — Third pro: Alice David, cake designer (photo of her cake from Gidi; avatar is a crop of the cake). Text describes her work without invented facts.
+- 2026-12-14 — Removed the "Launching in" cities strip (Gidi: confusing, no reason for it). The footer still says where Canopy launches.

@@ -160,12 +160,6 @@ export function Landing({ locale }: { locale: Locale }) {
             </div>
           ))}
         </div>
-        <p className="mb-5 mt-[72px] text-[14px] text-muted">{t.stats.launching}</p>
-        <div className="marquee-mask" dir="ltr">
-          <div className="marquee" style={{ animationDuration: loopSeconds(t.stats.cities, 11, 64) }}>
-            {[...t.stats.cities, ...t.stats.cities].map((c, i) => <span key={i} dir="auto" aria-hidden={i >= t.stats.cities.length} className="whitespace-nowrap pe-16 text-[22px] text-muted">{c}</span>)}
-          </div>
-        </div>
       </section>
 
       {/* Category rows, opposite directions, slow drift, pause on hover */}
