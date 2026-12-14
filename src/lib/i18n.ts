@@ -81,12 +81,12 @@ const en = {
       },
       {
         slug: 'itay-silberstein',
-        name: 'Itay Silberstein',
+        name: 'Etai Silberstein',
         role: 'DJ',
         quote: 'Ready for any mission, anywhere in the world.',
-        body: 'From a garden in Tel Aviv to a villa abroad, Itay brings the decks and the dance floor with him. He reads the room, listens to the couple and builds the night set by set, so it feels like theirs and nobody else’s.',
+        body: 'From a garden in Tel Aviv to a villa abroad, Etai brings the decks and the dance floor with him. He reads the room, listens to the couple and builds the night set by set, so it feels like theirs and nobody else’s.',
         instagram: '',
-        photo: 'Itay Silberstein at the decks',
+        photo: 'Etai Silberstein at the decks',
       },
       {
         slug: 'alice-david',

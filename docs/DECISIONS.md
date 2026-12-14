@@ -39,3 +39,4 @@ One line per decision: date — decision — why.
 - 2026-12-14 — Third pro: Alice David, cake designer (photo of her cake from Gidi; avatar is a crop of the cake). Text describes her work without invented facts.
 - 2026-12-14 — Removed the "Launching in" cities strip (Gidi: confusing, no reason for it). The footer still says where Canopy launches.
 - 2026-12-14 — Category rows open with the most-hired roles (photographer, videographer, DJ, venue, catering, producer…), dealt alternately into the two rows; the order lives in Landing.tsx (POPULAR), categories.ts is unchanged.
+- 2026-12-14: Closing photo text no longer stays blurred. Its reveal finishes once the block has fully come into view (`.reveal-end`), because at the bottom of the page it can never scroll far enough for the usual reveal. Darker scrim and soft text shadow keep it readable over the photo. DJ's English name is Etai Silberstein.
