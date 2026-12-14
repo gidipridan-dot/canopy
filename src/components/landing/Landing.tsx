@@ -229,11 +229,16 @@ export function Landing({ locale }: { locale: Locale }) {
           <h2 className="mt-3 text-[34px] font-medium leading-[1.05] tracking-[-0.03em] sm:text-[40px] md:text-[56px]">{t.featured.title}</h2>
         </div>
         <article className="reveal-step lift spot flex flex-col overflow-hidden rounded-[32px] bg-card md:flex-row">
-          <Photo src={photoUrl('pro-omri-bar.jpg')} color="#E8DCCB" label={t.featured.photo} className="min-h-[320px] md:min-h-[520px] md:w-[44%] md:shrink-0" />
+          <Photo src={photoUrl('pro-omri-bar.jpg')} color="#E8DCCB" label={t.featured.photo} position="50% 22%" className="min-h-[380px] md:min-h-[520px] md:w-[44%] md:shrink-0" />
           <div className="flex flex-col justify-between gap-10 p-8 md:p-12">
             <div>
               <div className="flex items-center gap-3">
-                <span className="inline-flex size-11 items-center justify-center rounded-full bg-[#F0E2C8] text-[14px] font-semibold text-[#6B4E22]" aria-hidden="true">{rtl ? 'עב' : 'OB'}</span>
+                {(() => {
+                  const face = photoUrl('pro-omri-bar-face.jpg');
+                  return face
+                    ? <span className="size-11 shrink-0 rounded-full bg-cover bg-center" style={{ backgroundImage: `url(${face})` }} aria-hidden="true" />
+                    : <span className="inline-flex size-11 items-center justify-center rounded-full bg-[#F0E2C8] text-[14px] font-semibold text-[#6B4E22]" aria-hidden="true">{rtl ? 'עב' : 'OB'}</span>;
+                })()}
                 <div>
                   <div className="text-[19px] font-medium">{t.featured.name}</div>
                   <div className="text-[15px] text-muted">{t.featured.role}</div>

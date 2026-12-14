@@ -34,3 +34,4 @@ One line per decision: date — decision — why.
 - 2026-12-14 — First real pro featured: Omri Bar (chef, catering), in his own words from Gidi; Hebrew close to his text, English translated. Photo slot public/photos/pro-omri-bar.jpg.
 - 2026-12-14 — Real photos from Gidi's own studio, Weddings by FAM (weddingsbyfam.com), with his OK: hero, wedding carousel, closing image. Resized and compressed (all photos ≈1.1 MB together). Carousel captions now describe the photos and credit Weddings by FAM instead of sample names.
 - 2026-12-14 — Favicon set from the canopy mark (white on ink): favicon.ico, icon.svg, apple-touch-icon, 192/512 and maskable icons, web manifest, paper theme colour; share images og-en.jpg / og-he.jpg (1200×630) for WhatsApp, Facebook and X.
+- 2026-12-14 — Omri Bar's photo (from Gidi): cropped to him for the crew card, plus a tight face crop for his avatar.
