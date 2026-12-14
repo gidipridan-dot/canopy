@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import type { Dict } from '@/lib/i18n';
 import { toSegments } from '@/lib/sentence';
+import { PillTabs } from '@/components/PillTabs';
 
 type F = Dict['features'];
 
@@ -70,18 +71,9 @@ export function FeatureCarousel({ f, rtl }: { f: F; rtl: boolean }) {
       <div className="reveal flex flex-wrap items-end justify-between gap-6">
         <div>
           <p className="m-0 text-[17px] text-muted">{f.eyebrow}</p>
-          <h2 className="mt-3 text-[40px] font-medium leading-[1.05] tracking-[-0.03em] md:text-[56px]">{f.title}</h2>
+          <h2 className="mt-3 text-[34px] font-medium sm:text-[40px] leading-[1.05] tracking-[-0.03em] md:text-[56px]">{f.title}</h2>
         </div>
-        <div role="tablist" className="flex flex-wrap gap-1.5">
-          {f.tabs.map((t, i) => (
-            <button
-              key={t} type="button" role="tab" aria-selected={i === k} onClick={() => setK(i)}
-              className={`press rounded-full px-[18px] py-[11px] text-[15px] transition-colors duration-300 ${i === k ? 'bg-lilac-strong text-ink' : 'bg-pill text-ink'}`}
-            >
-              {t}
-            </button>
-          ))}
-        </div>
+        <PillTabs labels={f.tabs} value={k} onChange={setK} size="sm" />
       </div>
       <div className="trk mt-14 flex gap-7" style={{ transform: `translateX(calc(${(rtl ? 1 : -1) * k} * var(--fc-step)))` }}>
         {cards.map((c, i) => (

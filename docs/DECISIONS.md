@@ -21,3 +21,7 @@ One line per decision: date — decision — why.
 - 2026-12-13 — Vercel Analytics added (cookie-free) — simple, privacy-friendly visit counts.
 - 2026-12-14 — Explicit table grants (migration 0003) — the Supabase project doesn't expose new tables automatically; grant only what Phase 1 needs (waitlist insert, categories read), RLS still on.
 - 2026-12-14 — Thank-you email through Resend's HTTP API (no extra package), sent only for new sign-ups, in the visitor's language, tailored to who they are; turned on only by setting RESEND_API_KEY in Vercel, and a failed email never fails the sign-up.
+- 2026-12-14 — Hero "moving through space", after Nova's home screen — each floating card has a depth: far cards are softer and move less, near cards are sharp and move more with the pointer and the scroll; cards slowly drift nearer and further (17–25 s). Pointer movement only on desktop; nothing moves with reduced motion.
+- 2026-12-14 — Selected filter is a white raised pill that glides between choices (one `PillTabs` component) — matches the canvas and CLAUDE.md; on phones the row scrolls sideways instead of wrapping to two lines.
+- 2026-12-14 — Cards in a row fade in from blur one after another; the stagger moves with `translate`, so the hover lift still works.
+- 2026-12-14 — Smaller headline sizes on phones and on mid-size screens, checked by a script at 6 widths in both languages — no headline line holds a single word.

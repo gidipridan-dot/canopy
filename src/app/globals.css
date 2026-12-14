@@ -35,14 +35,28 @@ p { text-wrap: pretty; }
 /* Motion: slow and calm on purpose. */
 @keyframes bob { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-12px) } }
 @keyframes swap { from { opacity: 0; transform: translateY(10px); filter: blur(6px) } to { opacity: 1; transform: none; filter: none } }
-@keyframes rise { from { opacity: 0; transform: translateY(28px) } to { opacity: 1; transform: none } }
+@keyframes rise { from { opacity: 0; transform: translateY(28px); filter: blur(12px) } to { opacity: 1; transform: none; filter: none } }
+@keyframes enter { from { opacity: 0; transform: translateY(40px) scale(0.96); filter: blur(14px) } to { opacity: 1; transform: none; filter: none } }
+/* A card drifting toward the viewer and back: it sharpens as it comes near and softens as it goes. */
+@keyframes drift {
+  0%, 100% { transform: translateY(0) scale(0.95); filter: blur(var(--blur, 2px)); opacity: 0.7 }
+  50% { transform: translateY(-14px) scale(1); filter: blur(0); opacity: 1 }
+}
 @keyframes marquee { to { transform: translateX(-50%) } }
+/* Like reveal, but moves with `translate` so a card's hover lift (transform) still works. */
+@keyframes reveal-step { from { opacity: 0; translate: 0 48px; filter: blur(10px) } to { opacity: 1; translate: none; filter: none } }
 @keyframes zoom { from { transform: scale(1.18) } to { transform: scale(1) } }
 @keyframes reveal { from { opacity: 0; transform: translateY(48px); filter: blur(10px) } to { opacity: 1; transform: none; filter: none } }
 
 .anim-bob { animation: bob 11s ease-in-out infinite; }
 .anim-swap { animation: swap 0.9s var(--ease-out-soft); }
-.anim-rise { animation: rise 1.4s var(--ease-out-soft) both; }
+.anim-rise { animation: rise 1.6s var(--ease-out-soft) both; }
+.anim-enter { animation: enter 2s var(--ease-out-soft) both; }
+.anim-drift { animation: drift 20s ease-in-out infinite; will-change: transform, filter; }
+/* Hero depth: layers follow the pointer and the scroll by their depth (--d), written by HeroDepth. */
+.depth { translate: calc(var(--mx, 0) * var(--d, 0) * 26px) calc(var(--my, 0) * var(--d, 0) * 18px - var(--sy, 0) * var(--d, 0) * 0.14px); }
+/* The selected-choice pill glides slowly from one choice to the next. */
+.pill-glide { transition: translate 0.7s var(--ease-out-soft), width 0.7s var(--ease-out-soft), height 0.7s var(--ease-out-soft), opacity 0.4s; }
 .marquee { display: flex; width: max-content; animation: marquee 90s linear infinite; }
 .marquee.reverse { animation-direction: reverse; }
 .marquee-mask { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
@@ -63,9 +77,14 @@ p { text-wrap: pretty; }
 
 @supports (animation-timeline: view()) {
   .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% cover 42%; }
+  /* Cards in a row arrive one after another. Each card sets --i to its place in the row. */
+  .reveal-step { animation: reveal-step linear both; animation-timeline: view(); animation-range: entry calc(var(--i, 0) * 7%) cover calc(36% + var(--i, 0) * 7%); }
   .zoom { animation: zoom linear both; animation-timeline: view(); animation-range: entry 0% exit 0%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

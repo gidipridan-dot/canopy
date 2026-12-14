@@ -18,7 +18,7 @@ export function WaitlistForm({ locale, t }: { locale: Locale; t: Dict['join']['f
         {KINDS.map((k, i) => (
           <label key={k} className="press cursor-pointer">
             <input type="radio" name="kind" value={k} defaultChecked={i === 0} className="peer sr-only" />
-            <span className="block rounded-full bg-pill px-4 py-2.5 text-[15px] transition-colors duration-300 peer-checked:bg-ink peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-violet">
+            <span className="block rounded-full bg-pill px-4 py-2.5 text-[15px] transition-[background-color,color,box-shadow] duration-500 text-muted peer-checked:bg-white peer-checked:text-ink peer-checked:shadow-[0_1px_2px_rgb(0_0_0/0.06),0_6px_18px_rgb(0_0_0/0.08)] peer-focus-visible:outline-2 peer-focus-visible:outline-violet">
               {t.options[k]}
             </span>
           </label>

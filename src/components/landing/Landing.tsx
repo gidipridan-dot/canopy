@@ -12,14 +12,16 @@ import { photoUrl } from './photoUrl';
 import { SidesTabs } from './SidesTabs';
 import { WeddingCarousel } from './WeddingCarousel';
 import { FeatureCarousel } from './FeatureCarousel';
+import { HeroDepth } from './HeroDepth';
 
 // Where each floating brief sits in the hero. Logical start/end, so Hebrew mirrors them.
+// d = depth: 1 is close to the viewer (sharp, moves most), lower is further back (softer, moves less).
 const BRIEF_SPOTS = [
-  { pos: 'start-[7%] top-[40px]', delay: '-1s', width: 'w-[300px]' },
-  { pos: 'end-[4%] top-[150px]', delay: '-3s', width: 'w-[270px]' },
-  { pos: 'start-[20%] bottom-[110px]', delay: '-5s', width: 'w-[330px]' },
-  { pos: 'end-[12%] bottom-[60px]', delay: '-2s', width: 'w-[320px]' },
-  { pos: 'end-[36%] bottom-[4px]', delay: '-4s', width: 'w-[290px]' },
+  { pos: 'start-[7%] top-[40px]', width: 'w-[300px]', d: 0.45, blur: '2.5px', dur: '19s', delay: '-4s', enter: '0.9s' },
+  { pos: 'end-[4%] top-[150px]', width: 'w-[270px]', d: 0.3, blur: '3px', dur: '23s', delay: '-11s', enter: '1.2s' },
+  { pos: 'start-[20%] bottom-[110px]', width: 'w-[330px]', d: 1, blur: '1px', dur: '17s', delay: '-2s', enter: '0.6s' },
+  { pos: 'end-[12%] bottom-[60px]', width: 'w-[320px]', d: 0.8, blur: '1.5px', dur: '21s', delay: '-8s', enter: '0.75s' },
+  { pos: 'end-[36%] bottom-[4px]', width: 'w-[290px]', d: 0.6, blur: '2px', dur: '25s', delay: '-15s', enter: '1.05s' },
 ];
 
 const TINTS = ['#D9D4CC', '#CFD6DD', '#E4D7CF', '#CFD8CF', '#E3DBF5', '#F0E2C8', '#F2C9C4', '#D7E3D2'];
@@ -80,28 +82,45 @@ export function Landing({ locale }: { locale: Locale }) {
       </div>
 
       {/* Hero */}
-      <section className="relative flex min-h-[640px] flex-col items-center justify-center px-6 py-24 text-center md:h-[900px] md:py-0">
-        <Photo src={photoUrl('hero-left.jpg')} color="#D9D4CC" label={t.hero.photo} className="absolute start-0 top-[300px] hidden h-[520px] w-[260px] rounded-e-[20px] lg:block" />
-        <Photo src={photoUrl('hero-right.jpg')} color="#CFD6DD" label={t.hero.photo} className="absolute end-0 top-[420px] hidden h-[480px] w-[220px] rounded-s-[20px] lg:block" />
-        {t.briefs.map((b, i) => (
-          <div key={b.who} className={`anim-bob absolute hidden xl:block ${BRIEF_SPOTS[i].pos}`} style={{ animationDelay: BRIEF_SPOTS[i].delay }}>
-            <div className={BRIEF_SPOTS[i].width}><BriefCard b={b} /></div>
+      <HeroDepth className="relative flex min-h-[640px] flex-col items-center justify-center px-6 py-24 text-center md:h-[900px] md:py-0">
+        <div className="depth absolute start-0 top-[300px] hidden lg:block" style={{ '--d': 0.7 } as React.CSSProperties}>
+          <div className="anim-enter" style={{ animationDelay: '0.45s' }}>
+            <Photo src={photoUrl('hero-left.jpg')} color="#D9D4CC" label={t.hero.photo} className="h-[520px] w-[260px] rounded-e-[20px]" />
           </div>
-        ))}
-        <h1 className="anim-rise m-0 max-w-[900px] text-[44px] font-medium leading-[1.04] tracking-[-0.035em] md:text-[76px]">{t.hero.title}</h1>
-        <div className="anim-rise cta mt-14 flex flex-wrap items-center justify-center gap-4 text-[22px] md:text-[26px]" style={{ animationDelay: '0.15s' }}>
-          <span className="text-muted">{t.hero.before}</span>
-          <RoleRotator roles={t.hero.roles} />
-          <span className="text-muted">{t.hero.after}</span>
-          <a href="#join" aria-label={t.hero.arrow} className="inline-flex">
-            <svg className="arw rtl:-scale-x-100" width="40" height="24" viewBox="0 0 40 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M2 12h34M26 3l10 9-10 9" /></svg>
-          </a>
         </div>
-      </section>
+        <div className="depth absolute end-0 top-[420px] hidden lg:block" style={{ '--d': 0.55 } as React.CSSProperties}>
+          <div className="anim-enter" style={{ animationDelay: '0.7s' }}>
+            <Photo src={photoUrl('hero-right.jpg')} color="#CFD6DD" label={t.hero.photo} className="h-[480px] w-[220px] rounded-s-[20px]" />
+          </div>
+        </div>
+        {t.briefs.map((b, i) => {
+          const s = BRIEF_SPOTS[i];
+          return (
+            <div key={b.who} className={`depth absolute z-10 hidden xl:block ${s.pos}`} style={{ '--d': s.d } as React.CSSProperties}>
+              <div className="anim-enter" style={{ animationDelay: s.enter }}>
+                <div className={`anim-drift ${s.width}`} style={{ '--blur': s.blur, animationDuration: s.dur, animationDelay: s.delay } as React.CSSProperties}>
+                  <BriefCard b={b} />
+                </div>
+              </div>
+            </div>
+          );
+        })}
+        <div className="depth relative z-20 flex flex-col items-center" style={{ '--d': -0.12 } as React.CSSProperties}>
+          <h1 className="anim-rise m-0 max-w-[900px] text-[36px] font-medium leading-[1.04] tracking-[-0.035em] sm:text-[48px] md:text-[76px]">{t.hero.title}</h1>
+          <div className="anim-rise cta mt-14 flex flex-wrap items-center justify-center gap-4 text-[22px] md:text-[26px]" style={{ animationDelay: '0.25s' }}>
+            <span className="text-muted">{t.hero.before}</span>
+            <RoleRotator roles={t.hero.roles} />
+            <span className="text-muted">{t.hero.after}</span>
+            <a href="#join" aria-label={t.hero.arrow} className="inline-flex">
+              <svg className="arw rtl:-scale-x-100" width="40" height="24" viewBox="0 0 40 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M2 12h34M26 3l10 9-10 9" /></svg>
+            </a>
+          </div>
+        </div>
+      </HeroDepth>
 
       {/* Count-up stats + cities */}
       <section className="reveal mx-auto max-w-[1180px] px-6 pb-10 pt-24 text-center md:pt-40">
-        <h2 className="mx-auto max-w-[980px] text-[40px] font-medium leading-[1.04] tracking-[-0.035em] md:text-[72px]">
+        <h2 className="mx-auto max-w-[980px] text-[34px] font-medium sm:text-[40px] leading-[1.04] tracking-[-0.035em] md:text-[72px]">
           {t.stats.before}{rtl ? '' : ' '}<span className="text-[#9B7FD4]"><CountUp to={CATEGORIES.length} /></span> {t.stats.after}
         </h2>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
@@ -143,17 +162,17 @@ export function Landing({ locale }: { locale: Locale }) {
       {/* Every side of the day */}
       <section id="how" className="mx-auto max-w-[1180px] scroll-mt-28 px-6 pb-10 pt-20 md:pt-[120px]">
         <p className="reveal m-0 text-[17px] text-muted">{t.sides.eyebrow}</p>
-        <h2 className="mb-10 mt-3 text-[40px] font-medium leading-[1.05] tracking-[-0.03em] md:text-[56px]">{t.sides.title}</h2>
+        <h2 className="reveal mb-10 mt-3 text-[34px] font-medium sm:text-[40px] leading-[1.05] tracking-[-0.03em] md:text-[56px]">{t.sides.title}</h2>
         <SidesTabs tabs={t.sides.tabs} />
       </section>
 
       {/* Three steps */}
       <section className="mx-auto max-w-[1180px] px-6 py-20">
-        <div className="grid gap-6 md:grid-cols-3">
-          {t.steps.map((s) => (
-            <div key={s.n} className="lift min-w-0 rounded-[28px] bg-card p-10">
+        <div className="grid gap-6 lg:grid-cols-3">
+          {t.steps.map((s, i) => (
+            <div key={s.n} className="reveal-step lift min-w-0 rounded-[28px] bg-card p-8 md:p-10 lg:p-8 xl:p-10" style={{ '--i': i } as React.CSSProperties}>
               <div className="text-[15px] text-muted">{s.n}</div>
-              <h3 className="mb-3 mt-[60px] text-[30px] font-medium tracking-[-0.02em]">{s.title}</h3>
+              <h3 className="mb-3 mt-[60px] text-[26px] md:text-[30px] lg:text-[24px] xl:text-[30px] font-medium tracking-[-0.02em]">{s.title}</h3>
               <p className="m-0 text-[17px] leading-normal text-muted">{s.body}</p>
             </div>
           ))}
@@ -164,7 +183,7 @@ export function Landing({ locale }: { locale: Locale }) {
       <section className="overflow-hidden px-6 pb-10 pt-[120px]">
         <div className="reveal mx-auto max-w-[1180px] text-center">
           <p className="m-0 text-[17px] text-muted">{t.weddings.eyebrow}</p>
-          <h2 className="mt-3 text-[40px] font-medium leading-[1.05] tracking-[-0.03em] md:text-[56px]">{t.weddings.title}</h2>
+          <h2 className="mt-3 text-[34px] font-medium sm:text-[40px] leading-[1.05] tracking-[-0.03em] md:text-[56px]">{t.weddings.title}</h2>
         </div>
         <WeddingCarousel items={t.weddings.items} photos={t.weddings.items.map((_, i) => photoUrl(`wedding-${i + 1}.jpg`))} rtl={rtl} prevLabel={t.weddings.prev} nextLabel={t.weddings.next} photoLabel={t.hero.photo} />
       </section>
@@ -176,8 +195,8 @@ export function Landing({ locale }: { locale: Locale }) {
 
       {/* Event room preview (night section) */}
       <section className="bg-night px-6 py-[140px] text-center text-[#F5F5F7]">
-        <p className="m-0 text-[19px] text-[#A1A1A6]">{t.room.eyebrow}</p>
-        <h2 className="mx-auto mb-16 mt-3.5 max-w-[900px] text-[40px] font-medium leading-[1.04] tracking-[-0.035em] md:text-[64px]">{t.room.title}</h2>
+        <p className="reveal m-0 text-[19px] text-[#A1A1A6]">{t.room.eyebrow}</p>
+        <h2 className="reveal mx-auto mb-16 mt-3.5 max-w-[900px] text-[34px] font-medium sm:text-[40px] leading-[1.04] tracking-[-0.035em] md:text-[64px]">{t.room.title}</h2>
         <div className="lift mx-auto flex max-w-[1000px] flex-wrap gap-8 rounded-[28px] bg-night-2 p-6 text-start md:p-8">
           <div className="min-w-0 flex-[2_1_400px]">
             <div className="mb-4 text-[15px] text-[#A1A1A6]">{t.room.header}</div>
@@ -211,10 +230,10 @@ export function Landing({ locale }: { locale: Locale }) {
 
       {/* Safety promises */}
       <section className="mx-auto max-w-[1180px] px-6 pb-16 pt-[120px]">
-        <h2 className="reveal mb-12 text-[40px] font-medium tracking-[-0.03em] md:text-[56px]">{t.trust.title}</h2>
+        <h2 className="reveal mb-12 text-[34px] font-medium sm:text-[40px] tracking-[-0.03em] md:text-[56px]">{t.trust.title}</h2>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {t.trust.items.map((p, i) => (
-            <div key={p.title} className="lift min-w-0 rounded-3xl bg-card p-8">
+            <div key={p.title} className="reveal-step lift min-w-0 rounded-3xl bg-card p-8" style={{ '--i': i } as React.CSSProperties}>
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d={TRUST_ICONS[i]} /></svg>
               <h3 className="mb-2 mt-7 text-[21px] font-medium">{p.title}</h3>
               <p className="m-0 text-[16px] leading-normal text-muted">{p.body}</p>
@@ -225,9 +244,9 @@ export function Landing({ locale }: { locale: Locale }) {
 
       {/* Waitlist */}
       <section id="join" className="mx-auto max-w-[1180px] scroll-mt-28 px-6 pb-28 pt-16">
-        <div className="rounded-[36px] bg-card px-6 py-20 text-center md:px-12">
+        <div className="reveal rounded-[36px] bg-card px-6 py-20 text-center md:px-12">
           <p className="text-[17px] text-muted">{t.join.eyebrow}</p>
-          <h2 className="mb-5 mt-3.5 text-[44px] font-medium tracking-[-0.035em] md:text-[64px]">{t.join.title}</h2>
+          <h2 className="mb-5 mt-3.5 text-[36px] sm:text-[44px] font-medium tracking-[-0.035em] md:text-[64px]">{t.join.title}</h2>
           <p className="mx-auto mb-10 max-w-[560px] text-[19px] leading-relaxed text-muted">{t.join.body}</p>
           <WaitlistForm locale={locale} t={t.join.form} />
         </div>
@@ -238,7 +257,7 @@ export function Landing({ locale }: { locale: Locale }) {
         <Photo src={photoUrl('closing.jpg')} color="#3A3632" label={t.closing.photo} className="zoom absolute inset-0" />
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgb(0_0_0/0)_40%,rgb(0_0_0/0.6)_100%)]" />
         <div className="reveal relative mx-auto flex w-full max-w-[1180px] flex-wrap items-end justify-between gap-6 px-6 pb-20 text-white">
-          <h2 className="m-0 max-w-[700px] text-[40px] font-medium leading-[1.04] tracking-[-0.035em] md:text-[64px]">{t.closing.title}</h2>
+          <h2 className="m-0 max-w-[700px] text-[34px] font-medium sm:text-[40px] leading-[1.04] tracking-[-0.035em] md:text-[64px]">{t.closing.title}</h2>
           <a href="#join" className="press glow cta inline-flex items-center gap-3 rounded-full bg-white px-[30px] py-[18px] text-[18px] font-medium text-ink">
             {t.closing.cta} <Arrow />
           </a>
