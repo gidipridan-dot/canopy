@@ -38,3 +38,4 @@ One line per decision: date — decision — why.
 - 2026-12-14 — Crew section holds a list of pros (i18n featured.pros); second pro Itay Silberstein, DJ, bio expanded from Gidi's one line without invented facts. Cards alternate photo side. Photos: public/photos/pro-<slug>.jpg and pro-<slug>-face.jpg.
 - 2026-12-14 — Third pro: Alice David, cake designer (photo of her cake from Gidi; avatar is a crop of the cake). Text describes her work without invented facts.
 - 2026-12-14 — Removed the "Launching in" cities strip (Gidi: confusing, no reason for it). The footer still says where Canopy launches.
+- 2026-12-14 — Category rows open with the most-hired roles (photographer, videographer, DJ, venue, catering, producer…), dealt alternately into the two rows; the order lives in Landing.tsx (POPULAR), categories.ts is unchanged.

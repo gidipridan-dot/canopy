@@ -33,6 +33,22 @@ const MARQUEE_PX_PER_S = 18;
 const loopSeconds = (words: string[], pxPerChar: number, gap: number) =>
   `${Math.round(words.reduce((n, w) => n + w.length * pxPerChar + gap, 0) / MARQUEE_PX_PER_S)}s`;
 
+// Order of the category rows: the roles couples hire most come first (Gidi's call, from experience).
+// Roles not listed keep their order from categories.ts, after these.
+const POPULAR = [
+  'photographer', 'videographer-filmmaker', 'dj', 'venue-manager', 'caterer', 'event-producer-production-manager',
+  'wedding-planner', 'florist', 'event-designer-set-designer', 'makeup-artist', 'hair-stylist', 'bridal-gown-designer',
+  'grooms-suit-tailor', 'officiant', 'bar-service-mixologist', 'live-band', 'singer', 'wedding-cake-pastry-chef',
+  'chuppah-designer', 'day-of-coordinator', 'lighting-designer', 'sound-engineer-av-technician', 'drone-operator',
+  'social-media-content-creator', 'photo-booth', 'ceremony-musicians', 'mc-host', 'jeweler', 'invitation-stationery-designer',
+  'kashrut-supervisor', 'dessert-table', 'coffee-cart-barista', 'waitstaff', 'furniture-and-equipment-rentals',
+  'special-effects', 'party-hype-team-dance-leaders',
+];
+const popularity = (slug: string) => {
+  const k = POPULAR.indexOf(slug);
+  return k === -1 ? POPULAR.length + CATEGORIES.findIndex((c) => c.slug === slug) : k;
+};
+
 // Category tiles: a soft gradient with the role's own line icon (src/lib/roleIcons.ts).
 // A photo at public/photos/cat-<role slug>.jpg replaces the icon for that role.
 const TILE_GRADIENTS = [
@@ -87,8 +103,9 @@ export function Landing({ locale }: { locale: Locale }) {
   const t = DICTS[locale];
   const rtl = locale === 'he';
   const name = (slug: string, en: string) => (rtl ? CATEGORY_NAMES_HE[slug] ?? en : shortName(en));
-  const half = Math.ceil(CATEGORIES.length / 2);
-  const rows = [CATEGORIES.slice(0, half), CATEGORIES.slice(half)];
+  // Most-hired roles first, dealt alternately so both rows open with them.
+  const ranked = [...CATEGORIES].sort((a, b) => popularity(a.slug) - popularity(b.slug));
+  const rows = [ranked.filter((_, k) => k % 2 === 0), ranked.filter((_, k) => k % 2 === 1)];
 
   return (
     <div className="overflow-x-clip">
