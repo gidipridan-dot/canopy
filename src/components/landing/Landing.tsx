@@ -229,7 +229,7 @@ export function Landing({ locale }: { locale: Locale }) {
       </section>
 
       {/* Featured pro: a real member of the crew, in their own words */}
-      <section className="mx-auto max-w-[1180px] px-6 pb-10 pt-[100px]">
+      <section id="crew" className="mx-auto max-w-[1180px] scroll-mt-28 px-6 pb-10 pt-[100px]">
         <div className="reveal mb-10">
           <p className="m-0 text-[17px] text-muted">{t.featured.eyebrow}</p>
           <h2 className="mt-3 text-[34px] font-medium leading-[1.05] tracking-[-0.03em] sm:text-[40px] md:text-[56px]">{t.featured.title}</h2>
