@@ -33,6 +33,9 @@ const BRIEF_SPOTS = [
   { pos: 'end-[36%] bottom-[4px]', width: 'w-[290px]', d: 0.6, blur: '2px', dur: '34s', delay: '-15s', enter: '1.05s' },
 ];
 
+// Where each crew photo keeps its focus when the card crops it (default: faces near the top).
+const PHOTO_FOCUS: Record<string, string> = { 'alice-david': '50% 88%' };
+
 // Marquee speed in pixels per second: slow enough to read every name as it passes.
 const MARQUEE_PX_PER_S = 18;
 // A loop's length is estimated from the text, so every row drifts at the same calm pace however long it is.
@@ -257,7 +260,7 @@ export function Landing({ locale }: { locale: Locale }) {
             const work = [1, 2, 3].map((n) => photoUrl(`pro-${pro.slug}-work-${n}.jpg`)).filter((u): u is string => !!u);
             return (
               <article key={pro.slug} className={`reveal-step lift spot flex flex-col overflow-hidden rounded-[32px] bg-card md:flex-row ${k % 2 ? 'md:flex-row-reverse' : ''}`}>
-                <Photo src={photoUrl(`pro-${pro.slug}.jpg`)} color="#E8DCCB" label={pro.photo} position="50% 22%" className="min-h-[380px] md:min-h-[520px] md:w-[44%] md:shrink-0" />
+                <Photo src={photoUrl(`pro-${pro.slug}.jpg`)} color="#E8DCCB" label={pro.photo} position={PHOTO_FOCUS[pro.slug] ?? '50% 22%'} className="min-h-[380px] md:min-h-[520px] md:w-[44%] md:shrink-0" />
                 <div className="flex flex-col justify-between gap-10 p-8 md:p-12">
                   <div>
                     <div className="flex items-center gap-3">
