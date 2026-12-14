@@ -64,6 +64,14 @@ function BriefCard({ b }: { b: Brief }) {
   );
 }
 
+// Nova-style link hover: the word rolls up and out through a soft blur while a copy rolls in from below.
+const Roll = ({ children }: { children: string }) => (
+  <span className="roll">
+    <span>{children}</span>
+    <span aria-hidden="true">{children}</span>
+  </span>
+);
+
 const Arrow = ({ size = 22 }: { size?: number }) => (
   <svg className="arw rtl:-scale-x-100" width={size} height={(size * 14) / 22} viewBox="0 0 22 14" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M1 7h18M14 2l5 5-5 5" /></svg>
 );
@@ -82,9 +90,9 @@ export function Landing({ locale }: { locale: Locale }) {
       <NavShell>
           <Link href={rtl ? '/he' : '/'} aria-label="Canopy" dir="ltr"><Logo /></Link>
           <div className="flex items-center gap-5 text-[16px] md:gap-8 md:text-[17px]">
-            <a className="nl hidden md:inline" href="#how">{t.nav.how}</a>
-            <a className="nl hidden md:inline" href="#join">{t.nav.pros}</a>
-            <Link className="nl" href={rtl ? '/' : '/he'} hrefLang={rtl ? 'en' : 'he'} lang={rtl ? 'en' : 'he'} aria-label={t.nav.otherLabel}>{t.nav.other}</Link>
+            <a className="nl hidden md:inline-block" href="#how"><Roll>{t.nav.how}</Roll></a>
+            <a className="nl hidden md:inline-block" href="#join"><Roll>{t.nav.pros}</Roll></a>
+            <Link className="nl" href={rtl ? '/' : '/he'} hrefLang={rtl ? 'en' : 'he'} lang={rtl ? 'en' : 'he'} aria-label={t.nav.otherLabel}><Roll>{t.nav.other}</Roll></Link>
             <a className="press glow shine magnet rounded-full bg-ink px-5 py-3 font-medium text-white md:px-7 md:py-3.5" href="#join">
               <span className="md:hidden">{t.nav.joinShort}</span><span className="hidden md:inline">{t.nav.join}</span>
             </a>
@@ -277,7 +285,7 @@ export function Landing({ locale }: { locale: Locale }) {
       <footer className="mx-auto flex max-w-[1180px] flex-wrap justify-between gap-4 border-t border-black/[0.08] px-6 pb-12 pt-8 text-[15px] text-muted">
         <span className="text-ink" dir="ltr"><Logo /></span>
         <span>{t.footer.launching}</span>
-        <a className="nl" href="mailto:hi@itscanopy.com" dir="ltr">hi@itscanopy.com</a>
+        <a className="nl" href="mailto:hi@itscanopy.com" dir="ltr"><Roll>hi@itscanopy.com</Roll></a>
       </footer>
     </div>
   );

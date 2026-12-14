@@ -67,13 +67,16 @@ p { text-wrap: pretty; }
 .press { transition: transform 0.2s var(--ease-out-soft), translate 0.7s var(--ease-out-soft), box-shadow 0.7s var(--ease-out-soft), border-color 0.5s, background-color 0.5s, color 0.5s; }
 .press:active { transform: scale(0.96); }
 
-/* Nav and footer links: brighten, and a thin line draws in underneath. */
-.nl { position: relative; opacity: 0.6; transition: opacity 0.4s; }
+/* Nav and footer links, after Nova: the word brightens and rolls up through a soft blur
+   while an identical copy rolls in from below. */
+.nl { opacity: 0.6; transition: opacity 0.6s var(--ease-out-soft); }
 .nl:hover, .nl:focus-visible { opacity: 1; }
-.nl::after { content: ''; position: absolute; inset-inline: 0; bottom: -5px; height: 1.5px; border-radius: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform 0.6s var(--ease-out-soft); }
-.nl:hover::after { transform: scaleX(1); transform-origin: left; }
-[dir='rtl'] .nl::after { transform-origin: left; }
-[dir='rtl'] .nl:hover::after { transform-origin: right; }
+.roll { position: relative; display: inline-flex; flex-direction: column; height: 1lh; overflow: hidden; vertical-align: top; padding-inline: 2px; margin-inline: -2px; }
+.roll > span { display: block; white-space: nowrap; transition: transform 0.75s var(--ease-out-soft), filter 0.75s var(--ease-out-soft), opacity 0.75s var(--ease-out-soft); }
+.roll > span + span { filter: blur(5px); opacity: 0; }
+.nl:hover .roll > span, .nl:focus-visible .roll > span { transform: translateY(-100%); }
+.nl:hover .roll > span:first-child, .nl:focus-visible .roll > span:first-child { filter: blur(5px); opacity: 0; }
+.nl:hover .roll > span + span, .nl:focus-visible .roll > span + span { filter: none; opacity: 1; }
 
 /* Frosted nav: settles into clearer, slimmer glass once the page scrolls. */
 .nav-shell { background: rgb(228 228 228 / 0.72); box-shadow: 0 8px 30px rgb(0 0 0 / 0.06); transition: max-width 1s var(--ease-out-soft), background-color 1s, box-shadow 1s; }
