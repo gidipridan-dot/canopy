@@ -25,3 +25,6 @@ One line per decision: date — decision — why.
 - 2026-12-14 — Selected filter is a white raised pill that glides between choices (one `PillTabs` component) — matches the canvas and CLAUDE.md; on phones the row scrolls sideways instead of wrapping to two lines.
 - 2026-12-14 — Cards in a row fade in from blur one after another; the stagger moves with `translate`, so the hover lift still works.
 - 2026-12-14 — Smaller headline sizes on phones and on mid-size screens, checked by a script at 6 widths in both languages — no headline line holds a single word.
+- 2026-12-14 — Hover details, one shared listener (`Interactions.tsx`): a soft lilac light follows the pointer inside cards with a glowing edge, cards lean a few degrees toward the pointer, primary buttons drift slightly toward it and a light sweeps across them. Desktop pointers only, off with reduced motion.
+- 2026-12-14 — Hero role pill, after Nova: grey frame on a lilac glow inside a faint halo; the frame glides to each new word's width (0.9 s).
+- 2026-12-14 — Nav settles into slimmer, clearer glass after scrolling; links draw a thin underline. Category rows dim the others on hover. Event room: rows arrive one by one, the held-payment bar fills, a slow "now" pulse on the current step.

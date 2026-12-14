@@ -13,6 +13,8 @@ import { SidesTabs } from './SidesTabs';
 import { WeddingCarousel } from './WeddingCarousel';
 import { FeatureCarousel } from './FeatureCarousel';
 import { HeroDepth } from './HeroDepth';
+import { Interactions } from './Interactions';
+import { NavShell } from './NavShell';
 
 // Where each floating brief sits in the hero. Logical start/end, so Hebrew mirrors them.
 // d = depth: 1 is close to the viewer (sharp, moves most), lower is further back (softer, moves less).
@@ -33,6 +35,9 @@ const TRUST_ICONS = [
   'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3z',
 ];
 
+// The run-sheet row that is happening "now" in the event-room preview.
+const NOW_ROW = 2;
+
 const CREW = [
   { i: 'NB', bg: '#F4D9C6', fg: '#6B3F22' },
   { i: 'LK', bg: '#D7E3D2', fg: '#2F4A28' },
@@ -41,7 +46,7 @@ const CREW = [
 
 function BriefCard({ b }: { b: Brief }) {
   return (
-    <div className="lift rounded-[18px] bg-card px-6 py-5 text-start shadow-[0_6px_24px_rgb(0_0_0/0.06)]">
+    <div className="lift tilt spot rounded-[18px] bg-card px-6 py-5 text-start shadow-[0_6px_24px_rgb(0_0_0/0.06)]">
       <div className="flex items-center gap-2.5 text-[15px]">
         <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full text-[12px] font-semibold" style={{ background: b.tint, color: b.ink }}>{b.initials}</span>
         <span>{b.who}{b.meta && <span className="text-muted"> · {b.meta}</span>}</span>
@@ -67,19 +72,18 @@ export function Landing({ locale }: { locale: Locale }) {
   return (
     <div className="overflow-x-clip">
       {/* Sticky frosted nav */}
-      <div className="sticky top-0 z-50 flex justify-center px-4 pt-4 md:px-6 md:pt-5">
-        <nav className="flex w-full max-w-[1080px] items-center justify-between gap-4 rounded-full bg-[rgb(228_228_228/0.72)] py-2.5 pe-2.5 ps-6 shadow-[0_8px_30px_rgb(0_0_0/0.06)] backdrop-blur-xl backdrop-saturate-150 md:py-3 md:pe-3 md:ps-8">
+      <Interactions />
+      <NavShell>
           <Link href={rtl ? '/he' : '/'} aria-label="Canopy" dir="ltr"><Logo /></Link>
           <div className="flex items-center gap-5 text-[16px] md:gap-8 md:text-[17px]">
             <a className="nl hidden md:inline" href="#how">{t.nav.how}</a>
             <a className="nl hidden md:inline" href="#join">{t.nav.pros}</a>
             <Link className="nl" href={rtl ? '/' : '/he'} hrefLang={rtl ? 'en' : 'he'} lang={rtl ? 'en' : 'he'} aria-label={t.nav.otherLabel}>{t.nav.other}</Link>
-            <a className="press glow rounded-full bg-ink px-5 py-3 font-medium text-white md:px-7 md:py-3.5" href="#join">
+            <a className="press glow shine magnet rounded-full bg-ink px-5 py-3 font-medium text-white md:px-7 md:py-3.5" href="#join">
               <span className="md:hidden">{t.nav.joinShort}</span><span className="hidden md:inline">{t.nav.join}</span>
             </a>
           </div>
-        </nav>
-      </div>
+      </NavShell>
 
       {/* Hero */}
       <HeroDepth className="relative flex min-h-[640px] flex-col items-center justify-center px-6 py-24 text-center md:h-[900px] md:py-0">
@@ -149,8 +153,8 @@ export function Landing({ locale }: { locale: Locale }) {
           {rows.map((row, r) => (
             <div key={r} className={`marquee ${r ? 'reverse' : ''}`}>
               {[...row, ...row].map((c, i) => (
-                <span key={i} aria-hidden={i >= row.length} className="flex items-center gap-4 whitespace-nowrap pe-12">
-                  <span className="size-[52px] shrink-0 rounded-xl" style={{ background: TINTS[(i + r * 3) % TINTS.length] }} />
+                <span key={i} aria-hidden={i >= row.length} className="cat flex items-center gap-4 whitespace-nowrap pe-12">
+                  <span className="cat-tile size-[52px] shrink-0 rounded-xl" style={{ background: TINTS[(i + r * 3) % TINTS.length] }} />
                   <span dir="auto" className="text-[28px] tracking-[-0.02em]">{name(c.slug, c.name)}</span>
                 </span>
               ))}
@@ -170,7 +174,7 @@ export function Landing({ locale }: { locale: Locale }) {
       <section className="mx-auto max-w-[1180px] px-6 py-20">
         <div className="grid gap-6 lg:grid-cols-3">
           {t.steps.map((s, i) => (
-            <div key={s.n} className="reveal-step lift min-w-0 rounded-[28px] bg-card p-8 md:p-10 lg:p-8 xl:p-10" style={{ '--i': i } as React.CSSProperties}>
+            <div key={s.n} className="reveal-step lift tilt spot min-w-0 rounded-[28px] bg-card p-8 md:p-10 lg:p-8 xl:p-10" style={{ '--i': i } as React.CSSProperties}>
               <div className="text-[15px] text-muted">{s.n}</div>
               <h3 className="mb-3 mt-[60px] text-[26px] md:text-[30px] lg:text-[24px] xl:text-[30px] font-medium tracking-[-0.02em]">{s.title}</h3>
               <p className="m-0 text-[17px] leading-normal text-muted">{s.body}</p>
@@ -197,13 +201,13 @@ export function Landing({ locale }: { locale: Locale }) {
       <section className="bg-night px-6 py-[140px] text-center text-[#F5F5F7]">
         <p className="reveal m-0 text-[19px] text-[#A1A1A6]">{t.room.eyebrow}</p>
         <h2 className="reveal mx-auto mb-16 mt-3.5 max-w-[900px] text-[34px] font-medium sm:text-[40px] leading-[1.04] tracking-[-0.035em] md:text-[64px]">{t.room.title}</h2>
-        <div className="lift mx-auto flex max-w-[1000px] flex-wrap gap-8 rounded-[28px] bg-night-2 p-6 text-start md:p-8">
+        <div className="reveal-step lift spot spot-dark mx-auto flex max-w-[1000px] flex-wrap gap-8 rounded-[28px] bg-night-2 p-6 text-start md:p-8">
           <div className="min-w-0 flex-[2_1_400px]">
             <div className="mb-4 text-[15px] text-[#A1A1A6]">{t.room.header}</div>
-            {t.room.rows.map(([time, what, who]) => (
-              <div key={time} className="flex gap-5 border-t border-white/[0.08] py-4 text-[16px] md:text-[17px]">
+            {t.room.rows.map(([time, what, who], i) => (
+              <div key={time} className="reveal-step flex items-center gap-5 border-t border-white/[0.08] py-4 text-[16px] md:text-[17px]" style={{ '--i': i } as React.CSSProperties}>
                 <span className="w-[60px] shrink-0 text-[#A1A1A6]">{time}</span>
-                <span className="flex-1">{what}</span>
+                <span className="flex flex-1 items-center gap-2.5">{what}{i === NOW_ROW && <span className="now-dot" aria-hidden="true" />}</span>
                 <span className="text-[#A1A1A6]">{who}</span>
               </div>
             ))}
@@ -211,7 +215,7 @@ export function Landing({ locale }: { locale: Locale }) {
           <div className="flex min-w-0 flex-[1_1_240px] flex-col gap-3">
             <div className="rounded-[18px] bg-[#2C2C2E] p-5">
               <div className="text-[14px] text-[#A1A1A6]">{t.room.crew}</div>
-              <div className="mt-3 flex" dir="ltr">
+              <div className="crew mt-3 flex" dir="ltr">
                 {CREW.map((c, i) => (
                   <span key={c.i} className={`inline-flex size-9 items-center justify-center rounded-full border-2 border-[#2C2C2E] text-[12px] font-semibold ${i ? '-ml-2' : ''}`} style={{ background: c.bg, color: c.fg }}>{c.i}</span>
                 ))}
@@ -221,7 +225,7 @@ export function Landing({ locale }: { locale: Locale }) {
             <div className="rounded-[18px] bg-[#2C2C2E] p-5">
               <div className="text-[14px] text-[#A1A1A6]">{t.room.payments}</div>
               <div className="mt-2.5 text-[17px]">{t.room.held}</div>
-              <div className="mt-3 h-1.5 rounded-[3px] bg-[#3A3A3C]"><div className="h-full w-[40%] rounded-[3px] bg-[#C4B0FF]" /></div>
+              <div className="mt-3 h-1.5 rounded-[3px] bg-[#3A3A3C]"><div className="fill h-full w-[40%] rounded-[3px] bg-[linear-gradient(90deg,#9B7FD4,#C4B0FF)]" /></div>
               <div className="mt-2 text-[13px] text-[#A1A1A6]">{t.room.released}</div>
             </div>
           </div>
@@ -233,7 +237,7 @@ export function Landing({ locale }: { locale: Locale }) {
         <h2 className="reveal mb-12 text-[34px] font-medium sm:text-[40px] tracking-[-0.03em] md:text-[56px]">{t.trust.title}</h2>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {t.trust.items.map((p, i) => (
-            <div key={p.title} className="reveal-step lift min-w-0 rounded-3xl bg-card p-8" style={{ '--i': i } as React.CSSProperties}>
+            <div key={p.title} className="reveal-step lift tilt spot min-w-0 rounded-3xl bg-card p-8" style={{ '--i': i } as React.CSSProperties}>
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d={TRUST_ICONS[i]} /></svg>
               <h3 className="mb-2 mt-7 text-[21px] font-medium">{p.title}</h3>
               <p className="m-0 text-[16px] leading-normal text-muted">{p.body}</p>
@@ -244,7 +248,7 @@ export function Landing({ locale }: { locale: Locale }) {
 
       {/* Waitlist */}
       <section id="join" className="mx-auto max-w-[1180px] scroll-mt-28 px-6 pb-28 pt-16">
-        <div className="reveal rounded-[36px] bg-card px-6 py-20 text-center md:px-12">
+        <div className="reveal spot rounded-[36px] bg-card px-6 py-20 text-center md:px-12">
           <p className="text-[17px] text-muted">{t.join.eyebrow}</p>
           <h2 className="mb-5 mt-3.5 text-[36px] sm:text-[44px] font-medium tracking-[-0.035em] md:text-[64px]">{t.join.title}</h2>
           <p className="mx-auto mb-10 max-w-[560px] text-[19px] leading-relaxed text-muted">{t.join.body}</p>
@@ -258,7 +262,7 @@ export function Landing({ locale }: { locale: Locale }) {
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgb(0_0_0/0)_40%,rgb(0_0_0/0.6)_100%)]" />
         <div className="reveal relative mx-auto flex w-full max-w-[1180px] flex-wrap items-end justify-between gap-6 px-6 pb-20 text-white">
           <h2 className="m-0 max-w-[700px] text-[34px] font-medium sm:text-[40px] leading-[1.04] tracking-[-0.035em] md:text-[64px]">{t.closing.title}</h2>
-          <a href="#join" className="press glow cta inline-flex items-center gap-3 rounded-full bg-white px-[30px] py-[18px] text-[18px] font-medium text-ink">
+          <a href="#join" className="press glow shine magnet cta inline-flex items-center gap-3 rounded-full bg-white px-[30px] py-[18px] text-[18px] font-medium text-ink">
             {t.closing.cta} <Arrow />
           </a>
         </div>
@@ -267,7 +271,7 @@ export function Landing({ locale }: { locale: Locale }) {
       <footer className="mx-auto flex max-w-[1180px] flex-wrap justify-between gap-4 border-t border-black/[0.08] px-6 pb-12 pt-8 text-[15px] text-muted">
         <span className="text-ink" dir="ltr"><Logo /></span>
         <span>{t.footer.launching}</span>
-        <a href="mailto:hi@itscanopy.com" dir="ltr">hi@itscanopy.com</a>
+        <a className="nl" href="mailto:hi@itscanopy.com" dir="ltr">hi@itscanopy.com</a>
       </footer>
     </div>
   );

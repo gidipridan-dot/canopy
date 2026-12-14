@@ -45,6 +45,7 @@ p { text-wrap: pretty; }
 @keyframes marquee { to { transform: translateX(-50%) } }
 /* Like reveal, but moves with `translate` so a card's hover lift (transform) still works. */
 @keyframes reveal-step { from { opacity: 0; translate: 0 48px; filter: blur(10px) } to { opacity: 1; translate: none; filter: none } }
+@keyframes fill { from { width: 0 } }
 @keyframes zoom { from { transform: scale(1.18) } to { transform: scale(1) } }
 @keyframes reveal { from { opacity: 0; transform: translateY(48px); filter: blur(10px) } to { opacity: 1; transform: none; filter: none } }
 
@@ -63,10 +64,67 @@ p { text-wrap: pretty; }
 .marquee-mask:hover .marquee { animation-play-state: paused; }
 .lift { transition: transform 0.6s var(--ease-out-soft), box-shadow 0.6s; }
 .lift:hover { transform: translateY(-5px); box-shadow: 0 24px 48px rgb(0 0 0 / 0.12); }
-.press { transition: transform 0.2s var(--ease-out-soft); }
+.press { transition: transform 0.2s var(--ease-out-soft), translate 0.7s var(--ease-out-soft), box-shadow 0.7s var(--ease-out-soft), border-color 0.5s, background-color 0.5s, color 0.5s; }
 .press:active { transform: scale(0.96); }
-.nl { opacity: 0.6; transition: opacity 0.25s; }
-.nl:hover { opacity: 1; }
+
+/* Nav and footer links: brighten, and a thin line draws in underneath. */
+.nl { position: relative; opacity: 0.6; transition: opacity 0.4s; }
+.nl:hover, .nl:focus-visible { opacity: 1; }
+.nl::after { content: ''; position: absolute; inset-inline: 0; bottom: -5px; height: 1.5px; border-radius: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform 0.6s var(--ease-out-soft); }
+.nl:hover::after { transform: scaleX(1); transform-origin: left; }
+[dir='rtl'] .nl::after { transform-origin: left; }
+[dir='rtl'] .nl:hover::after { transform-origin: right; }
+
+/* Frosted nav: settles into clearer, slimmer glass once the page scrolls. */
+.nav-shell { background: rgb(228 228 228 / 0.72); box-shadow: 0 8px 30px rgb(0 0 0 / 0.06); transition: max-width 1s var(--ease-out-soft), background-color 1s, box-shadow 1s; }
+.nav-shell[data-scrolled] { max-width: 980px; background: rgb(246 246 246 / 0.62); box-shadow: 0 12px 40px rgb(0 0 0 / 0.08), inset 0 0 0 1px rgb(255 255 255 / 0.55); }
+
+/* Primary buttons: the glow breathes wider on hover, and a soft light sweeps across. */
+.glow:hover { box-shadow: 0 0 0 8px rgb(196 176 255 / 0.32), 0 14px 46px rgb(160 130 255 / 0.6); }
+.shine { position: relative; overflow: hidden; isolation: isolate; }
+.shine::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 0.28) 50%, transparent 70%); translate: -110% 0; transition: translate 1.2s var(--ease-out-soft); }
+.bg-white.shine::after { background: linear-gradient(105deg, transparent 30%, rgb(201 180 255 / 0.45) 50%, transparent 70%); }
+.shine:hover::after { translate: 110% 0; }
+.magnet { translate: var(--tx, 0) var(--ty, 0); }
+
+/* The rotating role in the hero: a soft grey frame on a lilac glow, inside a faint halo.
+   The frame glides to each new word's width. */
+.rotator { isolation: isolate; background: #f7f7f8; border: 1.5px solid rgb(17 17 17 / 0.45); box-shadow: 0 18px 34px -10px rgb(170 140 255 / 0.55), 0 2px 6px rgb(0 0 0 / 0.04); }
+.rotator::before { content: ''; position: absolute; inset: -56px -80px; z-index: -1; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, rgb(255 255 255 / 0.65), rgb(255 255 255 / 0) 100%); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.025); }
+.rotator:hover { border-color: rgb(17 17 17 / 0.8); box-shadow: 0 22px 44px -10px rgb(160 130 255 / 0.7), 0 2px 6px rgb(0 0 0 / 0.05); }
+.rotator-frame { transition: width 0.9s var(--ease-out-soft); }
+
+/* Cards: a soft light follows the pointer inside, and the edge glows near it. */
+.spot { position: relative; isolation: isolate; }
+.spot::before, .spot::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.8s var(--ease-out-soft); z-index: -1; }
+.spot::before { background: radial-gradient(480px circle at var(--px, 50%) var(--py, 50%), rgb(201 180 255 / 0.22), transparent 60%); }
+.spot::after { z-index: 1; padding: 1px; background: radial-gradient(300px circle at var(--px, 50%) var(--py, 50%), rgb(140 100 240 / 0.5), transparent 70%); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.spot:hover::before, .spot:hover::after { opacity: 1; }
+.spot-dark::before { background: radial-gradient(520px circle at var(--px, 50%) var(--py, 50%), rgb(160 130 255 / 0.16), transparent 60%); }
+.spot-dark::after { background: radial-gradient(320px circle at var(--px, 50%) var(--py, 50%), rgb(196 176 255 / 0.55), transparent 70%); }
+.spot > * { position: relative; z-index: 1; }
+
+/* Cards lean gently toward the pointer while lifted. */
+.tilt:hover { transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px); }
+
+/* Category rows: the one you point at stays bright, the rest step back. */
+.cat { transition: opacity 0.7s var(--ease-out-soft); }
+.marquee:hover .cat { opacity: 0.32; }
+.marquee:hover .cat:hover { opacity: 1; }
+.cat-tile { transition: transform 0.8s var(--ease-out-soft), border-radius 0.8s; }
+.cat:hover .cat-tile { transform: scale(1.14) rotate(-6deg); border-radius: 16px; }
+
+/* Event room: the crew avatars spread apart on hover. */
+.crew > * { transition: margin 0.6s var(--ease-out-soft); }
+.crew:hover > * + * { margin-left: 4px; }
+
+/* The run-sheet step happening "now": a slow pulse. */
+@keyframes now { 0% { box-shadow: 0 0 0 0 rgb(196 176 255 / 0.7) } 70%, 100% { box-shadow: 0 0 0 10px rgb(196 176 255 / 0) } }
+.now-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #C4B0FF; animation: now 2.8s ease-out infinite; }
+
+::selection { background: var(--color-lilac); color: var(--color-ink); }
+:focus-visible { outline: 2px solid var(--color-violet); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .cta .arw { transition: translate 0.35s var(--ease-out-soft); }
 .cta:hover .arw { translate: 7px; }
 [dir='rtl'] .cta:hover .arw { translate: -7px; }
@@ -79,6 +137,8 @@ p { text-wrap: pretty; }
   .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% cover 42%; }
   /* Cards in a row arrive one after another. Each card sets --i to its place in the row. */
   .reveal-step { animation: reveal-step linear both; animation-timeline: view(); animation-range: entry calc(var(--i, 0) * 7%) cover calc(36% + var(--i, 0) * 7%); }
+  /* The held-payment bar fills slowly as it comes into view. */
+  .fill { animation: fill linear both; animation-timeline: view(); animation-range: entry 30% cover 55%; }
   .zoom { animation: zoom linear both; animation-timeline: view(); animation-range: entry 0% exit 0%; }
 }
 

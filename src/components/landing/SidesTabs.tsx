@@ -11,7 +11,7 @@ export function SidesTabs({ tabs }: { tabs: SideTab[] }) {
     <>
       <PillTabs labels={tabs.map((t) => t.label)} value={k} onChange={setK} />
       <div key={tab.label} role="tabpanel" className="anim-swap mt-8 flex flex-wrap gap-6">
-        <div className="min-w-0 flex-[1_1_420px] rounded-[28px] bg-card p-8 md:p-12">
+        <div className="spot min-w-0 flex-[1_1_420px] rounded-[28px] bg-card p-8 md:p-12">
           <h3 className="mb-7 text-[28px] font-medium leading-[1.1] sm:text-[32px] tracking-[-0.03em] md:text-[40px]">{tab.title}</h3>
           {tab.points.map((p) => (
             <div key={p} className="flex items-center gap-3.5 border-t border-black/[0.08] py-4 text-[17px] md:text-[19px]">
