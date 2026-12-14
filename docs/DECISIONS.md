@@ -30,3 +30,4 @@ One line per decision: date — decision — why.
 - 2026-12-14 — Nav settles into slimmer, clearer glass after scrolling; links draw a thin underline. Category rows dim the others on hover. Event room: rows arrive one by one, the held-payment bar fills, a slow "now" pulse on the current step.
 - 2026-12-14 — Marquees move at a fixed calm pace (about 18 px a second, roughly 6× slower than before) instead of a fixed 90 s per loop: the long category rows were racing. Gidi: "movement is too fast". Hero cards drift slower too (24–34 s).
 - 2026-12-14 — Nav and footer links hover like Nova: the word rolls up through a soft blur while a copy rolls in from below (replaces the underline).
+- 2026-12-14 — Category rows show a line icon per group on a soft tile; a photo at public/photos/cat-<role or group slug>.jpg replaces it (Nova-style photo tiles) once Gidi's Weddings by FAM photos arrive.

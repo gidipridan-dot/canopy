@@ -32,6 +32,18 @@ const MARQUEE_PX_PER_S = 18;
 const loopSeconds = (words: string[], pxPerChar: number, gap: number) =>
   `${Math.round(words.reduce((n, w) => n + w.length * pxPerChar + gap, 0) / MARQUEE_PX_PER_S)}s`;
 
+// A line icon for each of the 7 category groups, shown in the category rows.
+// Drop a photo at public/photos/cat-<group slug>.jpg (or cat-<role slug>.jpg) and it replaces the icon.
+const GROUP_ICONS: Record<string, string> = {
+  'planning-and-management': 'M9 4h6v3H9zM7 5.5H5V20h14V5.5h-2M9 13l2 2 4-4',
+  'photo-and-video': 'M4 8h3l2-3h6l2 3h3v11H4zM12 16.5a3.5 3.5 0 100-7 3.5 3.5 0 000 7z',
+  'production-and-technical': 'M11 3l1.6 4.6L17 9l-4.4 1.4L11 15l-1.6-4.6L5 9l4.4-1.4zM18 14l.8 2.2L21 17l-2.2.8L18 20l-.8-2.2L15 17l2.2-.8z',
+  'music-and-entertainment': 'M9 18V5l11-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zM20 16a3 3 0 11-6 0 3 3 0 016 0z',
+  'food-and-drink': 'M7 3h10l-1 7a4 4 0 01-8 0zM12 14v7M8 21h8',
+  'beauty-and-fashion': 'M7 4h10l3 5-8 11L4 9zM4 9h16M10 4l2 5 2-5',
+  'guests-and-logistics': 'M16 20v-1a4 4 0 00-8 0v1M12 11a3 3 0 100-6 3 3 0 000 6zM20.5 20v-1a3 3 0 00-2.2-2.9M3.5 20v-1a3 3 0 012.2-2.9',
+};
+
 const TINTS = ['#D9D4CC', '#CFD6DD', '#E4D7CF', '#CFD8CF', '#E3DBF5', '#F0E2C8', '#F2C9C4', '#D7E3D2'];
 
 const TRUST_ICONS = [
@@ -168,7 +180,16 @@ export function Landing({ locale }: { locale: Locale }) {
             <div key={r} className={`marquee ${r ? 'reverse' : ''}`} style={{ animationDuration: loopSeconds(row.map((c) => name(c.slug, c.name)), 15, 116) }}>
               {[...row, ...row].map((c, i) => (
                 <span key={i} aria-hidden={i >= row.length} className="cat flex items-center gap-4 whitespace-nowrap pe-12">
-                  <span className="cat-tile size-[52px] shrink-0 rounded-xl" style={{ background: TINTS[(i + r * 3) % TINTS.length] }} />
+                  {(() => {
+                    const photo = photoUrl(`cat-${c.slug}.jpg`) ?? photoUrl(`cat-${c.groupSlug}.jpg`);
+                    return photo ? (
+                      <span className="cat-tile size-[60px] shrink-0 rounded-[12px] bg-cover bg-center" style={{ backgroundImage: `url(${photo})` }} />
+                    ) : (
+                      <span className="cat-tile flex size-[56px] shrink-0 items-center justify-center rounded-[14px] text-ink/60" style={{ background: TINTS[(i + r * 3) % TINTS.length] }}>
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={GROUP_ICONS[c.groupSlug]} /></svg>
+                      </span>
+                    );
+                  })()}
                   <span dir="auto" className="text-[28px] tracking-[-0.02em]">{name(c.slug, c.name)}</span>
                 </span>
               ))}
