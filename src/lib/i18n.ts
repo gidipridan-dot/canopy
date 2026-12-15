@@ -15,14 +15,26 @@ const en = {
     description: 'One place to find, book and run the whole crew of a wedding. Launching in Tel Aviv.',
   },
   nav: { how: 'How it works', pros: 'For pros', join: 'Join the waitlist', joinShort: 'Join', other: 'עברית', otherLabel: 'הצג את האתר בעברית' },
+  // The two front doors of the site, like Airbnb's "find a stay" and "become a host".
+  audience: { label: 'Choose your side of Canopy', couples: 'Getting married', pros: 'For pros' },
   hero: {
-    title: 'Bringing Couples, Venues and Creatives Under One Canopy',
+    title: 'Your whole wedding team, under one canopy.',
+    proLink: 'Wedding pro? Get booked on Canopy',
     before: 'Find the perfect',
     after: 'here',
     roles: ['Wedding Photographer', 'DJ', 'Venue', 'Event Producer', 'Florist', 'Videographer', 'Bar Team'],
     arrow: 'Join the waitlist',
     photo: 'Wedding photo',
   },
+  // Couples' hero: pros who are free, written as sentences.
+  heroCards: [
+    { who: 'Lior K.', meta: 'Photographer', initials: 'LK', tint: '#F5E3B8', ink: '#5C4510', parts: ['Free', 'on', '18/10', 'from', '₪6,500.'] },
+    { who: 'Port Loft', meta: 'Venue', initials: 'PL', tint: '#D7E3D2', ink: '#2F4A28', parts: ['Saturday 14/09', 'is still', 'open.'] },
+    { who: 'Noa B.', meta: 'DJ', initials: 'NB', tint: '#E3DBF5', ink: '#45366E', parts: ['Worked with Lior', 'at', '6 weddings.'] },
+    { who: 'Dana S.', meta: 'Florist', initials: 'DS', tint: '#F2C9C4', ink: '#6A2A22', parts: ['Free', 'on', '02/11', 'in', 'Caesarea.'] },
+    { who: 'Yoni A.', meta: 'Videographer', initials: 'YA', tint: '#F4D9C6', ink: '#6B3F22', parts: ['24 verified credits', 'on', 'Canopy.'] },
+  ] as Brief[],
+  // Pros' hero: jobs posted by couples, producers and venues.
   briefs: [
     { who: 'Maya & Tom', initials: 'MT', tint: '#F4D9C6', ink: '#6B3F22', parts: ['Wedding Photographer', 'needed in', 'Tel Aviv', 'on', '06/12.'] },
     { who: 'Port Loft', meta: 'Venue', initials: 'PL', tint: '#D7E3D2', ink: '#2F4A28', parts: ['Saturday 14/09', 'just opened for', 'bookings.'] },
@@ -141,6 +153,7 @@ const en = {
   toolkit: {
     eyebrow: 'Features',
     title: 'A do-it-all app for the whole wedding.',
+    titlePros: 'Your wedding business, in one app.',
     tabs: ['For couples', 'For pros'],
     post: { title: 'Post what you need in seconds', body: 'Write it the way you would say it. Canopy reads the role, the place and the date.', ask: 'Who are you looking for?', checks: ['Photographer', 'in Tel Aviv', 'on 18/10', 'for a garden wedding'] },
     chat: { title: 'Message the crew', body: 'Talk to pros who fit your day. Contact details open once you book.', who: 'Lior K.', meta: 'Photographer · Tel Aviv', them: 'Loved your story! I’m free on 18/10 and I know the venue well.', you: 'Amazing. Could you send a quote for 8 hours?' },
@@ -179,18 +192,18 @@ const en = {
     released: 'Released to the crew after the event',
   },
   trust: {
-    title: 'Safer for everyone.',
+    title: 'Booked safely.',
     items: [
-      { title: 'Protected payments', body: 'Deposits are held until the work is delivered.' },
+      { title: 'Protected payments', body: 'Deposits are held by the payment provider until the work is delivered.' },
       { title: 'Replacement guarantee', body: 'If a booked pro cancels, we find one of the same level.' },
-      { title: 'Paid in 48 hours', body: 'Pros get paid right after the event. No chasing.' },
       { title: 'Verified reviews', body: 'Only couples who booked here can leave a review.' },
+      { title: 'Talk before you pay', body: 'Chat with pros in the app. Contact details open once you book.' },
     ],
   },
   join: {
-    eyebrow: 'Photographers, DJs, producers, venues, florists, crew, and couples',
+    eyebrow: 'For couples',
     title: 'Be first under the canopy.',
-    body: 'We are opening in Tel Aviv with a curated roster. Join the waitlist and we will reach out before launch.',
+    body: 'We are opening in Tel Aviv with a curated roster of pros. Join the waitlist and we will reach out before launch.',
     form: {
       who: 'Who are you?',
       options: { couple: "We're getting married", pro: "I'm a creative or crew", producer: "I'm a producer or planner", venue: 'I run a venue' },
@@ -203,6 +216,57 @@ const en = {
     },
   },
   closing: { title: 'Every wedding deserves a great crew.', cta: 'Join the waitlist', photo: 'Full-width wedding photo' },
+  // Couples' page: the door to the pros side.
+  toPros: {
+    eyebrow: 'For wedding pros',
+    title: 'Your next wedding, booked.',
+    body: 'Photographers, DJs, producers, venues and 60 more roles: briefs that fit your free dates, and payment within 48 hours of the event.',
+    cta: 'Canopy for pros',
+  },
+  // The pros side of the site (/pros): its own promise, its own steps and its own waitlist.
+  pro: {
+    meta: {
+      title: 'Canopy for pros — get booked for the dates you are free',
+      description: 'Briefs from couples and producers that fit your calendar, one room to run the event, and payment within 48 hours. Launching in Tel Aviv.',
+    },
+    badge: 'for pros',
+    nav: { join: 'Join as a pro', joinShort: 'Join' },
+    hero: {
+      eyebrow: 'Canopy for wedding pros',
+      title: 'Get booked for the dates you are free.',
+      body: 'Briefs from couples and producers, matched to your calendar, your area and your price. Paid within 48 hours of the event.',
+      cta: 'Join as a pro',
+      secondary: 'See how it works',
+    },
+    sides: { eyebrow: 'One home for every pro', title: 'Built for the people who make the day.' },
+    steps: [
+      { n: '01', title: 'Show your work', body: 'A profile made for weddings: your work, your prices and the crews you work with.' },
+      { n: '02', title: 'Mark your free dates', body: 'Couples see you when you are free. No more answering “is the date open?” in your DMs.' },
+      { n: '03', title: 'Get booked, get paid', body: 'The deposit is held safely, and your payment arrives within 48 hours of the event.' },
+    ],
+    room: { eyebrow: 'For producers and crews', title: 'Run the whole event from one room.' },
+    trust: {
+      title: 'Fair to pros.',
+      items: [
+        { title: 'One flat membership', body: 'A fixed monthly fee. Booking other pros through Canopy costs nothing extra.' },
+        { title: 'Paid in 48 hours', body: 'Deposits are held by the payment provider and released to you right after the event.' },
+        { title: 'A name you earned', body: 'Credits, reviews and “worked together” counts come only from real work done on Canopy.' },
+        { title: 'Fair ranking', body: 'Paid promotion is always labelled Sponsored and never changes the regular ranking.' },
+      ],
+    },
+    join: {
+      eyebrow: 'Photographers, DJs, producers, venues, florists and crew',
+      title: 'Join the first crew.',
+      body: 'We are opening in Tel Aviv with a curated roster of pros. Join the waitlist and we will reach out before launch.',
+      submit: 'Join as a pro',
+    },
+    toCouples: {
+      eyebrow: 'Getting married?',
+      title: 'Find your whole team in one place.',
+      body: 'Pick your date and budget and see who is free, with a crew that has worked together before.',
+      cta: 'Canopy for couples',
+    },
+  },
   footer: { launching: 'Launching in Tel Aviv · Coming worldwide' },
 };
 
@@ -213,15 +277,24 @@ const he: Dict = {
     title: 'Canopy — זוגות, מקומות אירוע ויוצרים תחת חופה אחת',
     description: 'מקום אחד למצוא, להזמין ולנהל את כל הצוות של החתונה. עולים לאוויר בתל אביב.',
   },
-  nav: { how: 'איך זה עובד', pros: 'לאנשי מקצוע', join: 'הצטרפו לרשימת ההמתנה', joinShort: 'הצטרפו', other: 'English', otherLabel: 'View the site in English' },
+  nav: { how: 'איך זה עובד', pros: 'לספקים', join: 'הצטרפו לרשימת ההמתנה', joinShort: 'הצטרפו', other: 'English', otherLabel: 'View the site in English' },
+  audience: { label: 'בחרו את הצד שלכם ב-Canopy', couples: 'מתחתנים', pros: 'לספקים' },
   hero: {
-    title: 'מביאים זוגות, מקומות אירוע ויוצרים תחת חופה אחת',
+    title: 'כל הצוות של החתונה שלכם, תחת חופה אחת.',
+    proLink: 'ספקי חתונות? קבלו עבודות דרך Canopy',
     before: 'כאן תמצאו',
     after: 'מושלם',
     roles: ['צלם חתונות', 'די־ג׳יי', 'מקום לאירוע', 'מפיק אירועים', 'מעצב פרחים', 'צלם וידאו', 'צוות בר'],
     arrow: 'הצטרפו לרשימת ההמתנה',
     photo: 'תמונה מחתונה',
   },
+  heroCards: [
+    { who: 'ליאור כ.', meta: 'צלם', initials: 'לכ', tint: '#F5E3B8', ink: '#5C4510', parts: ['פנוי', 'ב־', '18/10', 'החל מ־', '₪6,500.'] },
+    { who: 'פורט לופט', meta: 'מקום אירוע', initials: 'פל', tint: '#D7E3D2', ink: '#2F4A28', parts: ['שבת 14/09', 'עדיין', 'פנויה.'] },
+    { who: 'נועה ב.', meta: 'די־ג׳יי', initials: 'נב', tint: '#E3DBF5', ink: '#45366E', parts: ['עבדה עם ליאור', 'ב־', '6 חתונות.'] },
+    { who: 'דנה ש.', meta: 'מעצבת פרחים', initials: 'דש', tint: '#F2C9C4', ink: '#6A2A22', parts: ['פנויה', 'ב־', '02/11', 'ב', 'קיסריה.'] },
+    { who: 'יוני א.', meta: 'צלם וידאו', initials: 'יא', tint: '#F4D9C6', ink: '#6B3F22', parts: ['24 קרדיטים מאומתים', 'ב־', 'Canopy.'] },
+  ],
   briefs: [
     { who: 'מאיה ותום', initials: 'מת', tint: '#F4D9C6', ink: '#6B3F22', parts: ['צלם/ת חתונות', 'דרוש/ה ב', 'תל אביב', 'ב־', '06/12.'] },
     { who: 'פורט לופט', meta: 'מקום אירוע', initials: 'פל', tint: '#D7E3D2', ink: '#2F4A28', parts: ['שבת 14/09', 'נפתחה', 'להזמנות.'] },
@@ -340,6 +413,7 @@ const he: Dict = {
   toolkit: {
     eyebrow: 'מה יש בפנים',
     title: 'אפליקציה אחת שעושה את כל החתונה.',
+    titlePros: 'כל העסק שלך, באפליקציה אחת.',
     tabs: ['לזוגות', 'לאנשי מקצוע'],
     post: { title: 'מפרסמים מה צריך, בשניות', body: 'כותבים כמו שמדברים. Canopy מבינה את התפקיד, המקום והתאריך.', ask: 'את מי אתם מחפשים?', checks: ['צלם/ת', 'בתל אביב', 'ב־18/10', 'לחתונה בגינה'] },
     chat: { title: 'מדברים עם הצוות', body: 'משוחחים עם אנשי מקצוע שמתאימים ליום שלכם. פרטי הקשר נפתחים אחרי ההזמנה.', who: 'ליאור כ.', meta: 'צלם · תל אביב', them: 'אהבתי את הסיפור שלכם! אני פנוי ב־18/10 ומכיר את המקום טוב.', you: 'מעולה. אפשר הצעת מחיר ל־8 שעות?' },
@@ -378,18 +452,18 @@ const he: Dict = {
     released: 'משתחררות לצוות אחרי האירוע',
   },
   trust: {
-    title: 'בטוח יותר לכולם.',
+    title: 'מזמינים בראש שקט.',
     items: [
-      { title: 'תשלומים מוגנים', body: 'המקדמה מוחזקת עד שהעבודה נמסרת.' },
-      { title: 'התחייבות להחלפה', body: 'אם איש מקצוע מבטל, נמצא מחליף באותה רמה.' },
-      { title: 'תשלום תוך 48 שעות', body: 'אנשי המקצוע מקבלים תשלום מיד אחרי האירוע. בלי לרדוף.' },
+      { title: 'תשלומים מוגנים', body: 'המקדמה מוחזקת אצל חברת התשלומים עד שהעבודה נמסרת.' },
+      { title: 'התחייבות להחלפה', body: 'אם ספק שהזמנתם מבטל, נמצא מחליף באותה רמה.' },
       { title: 'ביקורות מאומתות', body: 'רק זוגות שהזמינו כאן יכולים לכתוב ביקורת.' },
+      { title: 'מדברים לפני שמשלמים', body: 'משוחחים עם הספקים באפליקציה. פרטי הקשר נפתחים אחרי ההזמנה.' },
     ],
   },
   join: {
-    eyebrow: 'צלמים, די־ג׳ייז, מפיקים, מקומות אירוע, מעצבי פרחים, צוותים וזוגות',
+    eyebrow: 'לזוגות',
     title: 'היו הראשונים מתחת לחופה.',
-    body: 'אנחנו נפתחים בתל אביב עם נבחרת של אנשי מקצוע. הצטרפו לרשימת ההמתנה ונחזור אליכם לפני ההשקה.',
+    body: 'אנחנו נפתחים בתל אביב עם נבחרת של ספקים. הצטרפו לרשימת ההמתנה ונחזור אליכם לפני ההשקה.',
     form: {
       who: 'מי אתם?',
       options: { couple: 'אנחנו מתחתנים', pro: 'אני יוצר/ת או איש/ת צוות', producer: 'אני מפיק/ה או מתכנן/ת', venue: 'יש לי מקום אירועים' },
@@ -402,6 +476,55 @@ const he: Dict = {
     },
   },
   closing: { title: 'כל חתונה ראויה לצוות מעולה.', cta: 'הצטרפו לרשימת ההמתנה', photo: 'תמונת חתונה ברוחב מלא' },
+  toPros: {
+    eyebrow: 'לספקי חתונות',
+    title: 'החתונה הבאה שלך, כבר בלוח.',
+    body: 'צלמים, די־ג׳ייז, מפיקים, מקומות אירוע ועוד 60 תחומים: בריפים שמתאימים לתאריכים הפנויים שלך, ותשלום תוך 48 שעות מהאירוע.',
+    cta: 'Canopy לספקים',
+  },
+  pro: {
+    meta: {
+      title: 'Canopy לספקים — עבודות בתאריכים שבהם אתם פנויים',
+      description: 'בריפים מזוגות וממפיקים לפי היומן שלכם, חדר אחד לניהול האירוע, ותשלום תוך 48 שעות. עולים לאוויר בתל אביב.',
+    },
+    badge: 'לספקים',
+    nav: { join: 'הצטרפו כספקים', joinShort: 'הצטרפו' },
+    hero: {
+      eyebrow: 'Canopy לספקי חתונות',
+      title: 'עבודות בדיוק בתאריכים שבהם אתם פנויים.',
+      body: 'בריפים מזוגות וממפיקים, לפי היומן, האזור והמחיר שלכם. התשלום מגיע תוך 48 שעות מהאירוע.',
+      cta: 'הצטרפו כספקים',
+      secondary: 'איך זה עובד',
+    },
+    sides: { eyebrow: 'בית אחד לכל ספק', title: 'בנוי לאנשים שעושים את היום.' },
+    steps: [
+      { n: '01', title: 'מציגים את העבודה', body: 'פרופיל שנבנה לחתונות: העבודות, המחירים והצוותים שאתם עובדים איתם.' },
+      { n: '02', title: 'מסמנים תאריכים פנויים', body: 'זוגות רואים אתכם כשאתם פנויים. בלי לענות שוב ושוב ״התאריך פנוי?״ בהודעות.' },
+      { n: '03', title: 'מוזמנים ומקבלים תשלום', body: 'המקדמה מוחזקת בבטחה, והתשלום מגיע אליכם תוך 48 שעות מהאירוע.' },
+    ],
+    room: { eyebrow: 'למפיקים ולצוותים', title: 'מנהלים את כל האירוע מחדר אחד.' },
+    trust: {
+      title: 'הוגן לספקים.',
+      items: [
+        { title: 'מנוי חודשי קבוע', body: 'סכום קבוע בחודש. הזמנה של ספקים אחרים דרך Canopy לא עולה תוספת.' },
+        { title: 'תשלום תוך 48 שעות', body: 'המקדמות מוחזקות אצל חברת התשלומים ומשתחררות אליכם מיד אחרי האירוע.' },
+        { title: 'שם שהרווחתם', body: 'קרדיטים, ביקורות ו״עבדנו יחד״ נספרים רק מעבודה אמיתית שנעשתה ב-Canopy.' },
+        { title: 'דירוג הוגן', body: 'קידום בתשלום תמיד מסומן ״ממומן״ ולא משנה את הדירוג הרגיל.' },
+      ],
+    },
+    join: {
+      eyebrow: 'צלמים, די־ג׳ייז, מפיקים, מקומות אירוע, מעצבי פרחים וצוותים',
+      title: 'הצטרפו לצוות הראשון.',
+      body: 'אנחנו נפתחים בתל אביב עם נבחרת של ספקים. הצטרפו לרשימת ההמתנה ונחזור אליכם לפני ההשקה.',
+      submit: 'הצטרפו כספקים',
+    },
+    toCouples: {
+      eyebrow: 'מתחתנים?',
+      title: 'כל הצוות שלכם, במקום אחד.',
+      body: 'בוחרים תאריך ותקציב ורואים מי פנוי, עם צוות שכבר עבד יחד.',
+      cta: 'Canopy לזוגות',
+    },
+  },
   footer: { launching: 'עולים לאוויר בתל אביב · ובהמשך בכל העולם' },
 };
 

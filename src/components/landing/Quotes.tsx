@@ -11,7 +11,7 @@ export function Quotes({ q }: { q: Dict['quotes'] }) {
         <h2 className="m-0 text-[34px] font-medium leading-[1.05] tracking-[-0.03em] sm:text-[40px] md:text-[56px]">{q.title}</h2>
         <p className="mx-auto mt-4 inline-block rounded-full bg-pill px-4 py-1.5 text-[14px] text-muted">{q.note}</p>
       </div>
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className={`grid gap-5 sm:grid-cols-2 ${q.items.length % 3 === 0 ? 'lg:grid-cols-3' : 'mx-auto max-w-[900px]'}`}>
         {q.items.map((it, i) => (
           <figure key={i} className="reveal-step lift tilt spot m-0 flex min-w-0 flex-col justify-between rounded-[28px] bg-card p-8" style={{ '--i': i % 3 } as React.CSSProperties}>
             <blockquote className="m-0 text-[19px] leading-[1.45] tracking-[-0.01em]">“{it.quote}”</blockquote>
