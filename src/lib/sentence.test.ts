@@ -32,6 +32,10 @@ describe('copy', () => {
     expect(he.toolkit.tabs.length).toBe(en.toolkit.tabs.length);
     expect(he.toolkit.post.checks.length).toBe(en.toolkit.post.checks.length);
     expect(he.quotes.items.length).toBe(en.quotes.items.length);
+    expect(he.available.pros.length).toBe(en.available.pros.length);
+    expect(he.available.dates).toEqual(en.available.dates);
+    expect(he.available.caps).toEqual(en.available.caps);
+    expect(he.available.budgets.length).toBe(en.available.caps.length);
     expect(he.hero.roles.length).toBe(en.hero.roles.length);
   });
 

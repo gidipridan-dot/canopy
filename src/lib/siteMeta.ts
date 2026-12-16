@@ -3,15 +3,17 @@ import { DICTS, type Locale } from './i18n';
 
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://itscanopy.com';
 
-export function siteMetadata(locale: Locale): Metadata {
-  const t = DICTS[locale].meta;
+// side: the couples' home (/, /he) or the pros' page (/pros, /he/pros).
+export function siteMetadata(locale: Locale, side: 'couples' | 'pros' = 'couples'): Metadata {
+  const t = side === 'pros' ? DICTS[locale].pro.meta : DICTS[locale].meta;
+  const path = (l: Locale) => `${l === 'he' ? '/he' : ''}${side === 'pros' ? '/pros' : ''}` || '/';
   return {
     metadataBase: new URL(SITE_URL),
     title: t.title,
     description: t.description,
-    alternates: { canonical: locale === 'he' ? '/he' : '/', languages: { en: '/', he: '/he' } },
+    alternates: { canonical: path(locale), languages: { en: path('en'), he: path('he') } },
     openGraph: {
-      title: 'Canopy', description: t.description, url: locale === 'he' ? '/he' : '/', siteName: 'Canopy', locale: locale === 'he' ? 'he_IL' : 'en_US',
+      title: side === 'pros' ? t.title : 'Canopy', description: t.description, url: path(locale), siteName: 'Canopy', locale: locale === 'he' ? 'he_IL' : 'en_US',
       images: [{ url: `/og-${locale}.jpg`, width: 1200, height: 630, alt: t.title }],
     },
     twitter: { card: 'summary_large_image', title: 'Canopy', description: t.description, images: [`/og-${locale}.jpg`] },

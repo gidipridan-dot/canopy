@@ -1,8 +1,6 @@
 'use client';
-import { useState } from 'react';
 import type { Dict } from '@/lib/i18n';
 import { toSegments } from '@/lib/sentence';
-import { PillTabs } from '@/components/PillTabs';
 
 type T = Dict['toolkit'];
 
@@ -20,9 +18,10 @@ const Check = () => (
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
 );
 
-// "A do-it-all app": a For couples / For pros toggle, three features each, every one with a small phone mockup.
-export function ToolkitTabs({ t }: { t: T }) {
-  const [k, setK] = useState(0);
+// "A do-it-all app": three features, every one with a small phone mockup.
+// Each side of the site shows only its own three (`side`), with its own title.
+export function ToolkitTabs({ t, side }: { t: T; side: 'couples' | 'pros' }) {
+  const k = side === 'pros' ? 1 : 0;
 
   const couples = [
     {
@@ -133,8 +132,7 @@ export function ToolkitTabs({ t }: { t: T }) {
     <>
       <div className="reveal flex flex-col items-center text-center">
         <p className="m-0 text-[17px] text-muted">{t.eyebrow}</p>
-        <h2 className="mb-8 mt-3 max-w-[760px] text-[34px] font-medium leading-[1.05] tracking-[-0.03em] sm:text-[40px] md:text-[56px]">{t.title}</h2>
-        <PillTabs labels={t.tabs} value={k} onChange={setK} />
+        <h2 className="m-0 mt-3 max-w-[760px] text-[34px] font-medium leading-[1.05] tracking-[-0.03em] sm:text-[40px] md:text-[56px]">{k ? t.titlePros : t.title}</h2>
       </div>
       <div key={k} className="mt-12 grid gap-6 lg:grid-cols-3">
         {cards.map((c, i) => (
