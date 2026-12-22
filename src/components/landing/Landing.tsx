@@ -1,5 +1,3 @@
-import Link from 'next/link';
-import { RoleRotator } from '@/components/RoleRotator';
 import { DICTS, type Locale } from '@/lib/i18n';
 import { Photo } from './Photo';
 import { photoUrl } from './photoUrl';
@@ -7,9 +5,9 @@ import { WeddingCarousel } from './WeddingCarousel';
 import { ToolkitTabs } from './ToolkitTabs';
 import { Availability } from './Availability';
 import { Quotes } from './Quotes';
-import { HeroDepth } from './HeroDepth';
 import { Interactions } from './Interactions';
-import { Arrow, BRIEF_SPOTS, BriefCard, Bridge, CategoryRows, Footer, JoinSection, Roll, SiteNav, audienceHref } from './shared';
+import { Arrow, Bridge, CategoryRows, Footer, JoinSection, audienceHref } from './shared';
+import { Hero } from './Hero';
 import { Crew, EventRoom, Stats, Steps, Trust } from './sections';
 
 // Sample quotes show on preview links only, never on the live site, until Gidi has real ones.
@@ -26,51 +24,12 @@ export function Landing({ locale }: { locale: Locale }) {
   return (
     <div className="overflow-x-clip">
       <Interactions />
-      <SiteNav locale={locale} audience="couples" />
 
-      {/* Hero */}
-      <HeroDepth className="relative flex min-h-[640px] flex-col items-center justify-center px-6 py-24 text-center md:h-[900px] md:py-0">
-        <div className="depth absolute start-0 top-[300px] hidden lg:block" style={{ '--d': 0.7 } as React.CSSProperties}>
-          <div className="anim-enter" style={{ animationDelay: '0.45s' }}>
-            <Photo src={photoUrl('hero-left.jpg')} color="#D9D4CC" label={t.hero.photo} className="h-[520px] w-[260px] rounded-e-[20px]" />
-          </div>
-        </div>
-        <div className="depth absolute end-0 top-[420px] hidden lg:block" style={{ '--d': 0.55 } as React.CSSProperties}>
-          <div className="anim-enter" style={{ animationDelay: '0.7s' }}>
-            <Photo src={photoUrl('hero-right.jpg')} color="#CFD6DD" label={t.hero.photo} className="h-[480px] w-[220px] rounded-s-[20px]" />
-          </div>
-        </div>
-        {t.heroCards.map((b, i) => {
-          const s = BRIEF_SPOTS[i];
-          return (
-            <div key={b.who} className={`depth absolute z-10 hidden xl:block ${s.pos}`} style={{ '--d': s.d } as React.CSSProperties}>
-              <div className="anim-enter" style={{ animationDelay: s.enter }}>
-                <div className={`anim-drift ${s.width}`} style={{ '--blur': s.blur, animationDuration: s.dur, animationDelay: s.delay } as React.CSSProperties}>
-                  <BriefCard b={b} />
-                </div>
-              </div>
-            </div>
-          );
-        })}
-        <div className="depth relative z-20 flex flex-col items-center" style={{ '--d': -0.12 } as React.CSSProperties}>
-          <h1 className="anim-rise m-0 max-w-[900px] text-[36px] font-medium leading-[1.04] tracking-[-0.035em] sm:text-[48px] md:text-[76px]">{t.hero.title}</h1>
-          <div className="anim-rise cta mt-14 flex flex-col items-center justify-center gap-4 sm:flex-row sm:flex-wrap text-[22px] md:text-[26px]" style={{ animationDelay: '0.25s' }}>
-            <span className="text-muted">{t.hero.before}</span>
-            <RoleRotator roles={t.hero.roles} />
-            {/* On a phone the line stacks, so a long role never pushes words off screen */}
-            <span className="inline-flex items-center gap-4">
-              <span className="text-muted">{t.hero.after}</span>
-              <a href="#join" aria-label={t.hero.arrow} className="inline-flex">
-                <svg className="arw rtl:-scale-x-100" width="40" height="24" viewBox="0 0 40 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M2 12h34M26 3l10 9-10 9" /></svg>
-              </a>
-            </span>
-          </div>
-          {/* The quiet door to the other side, like Airbnb's "Become a host" */}
-          <Link href={audienceHref(locale, 'pros')} className="anim-rise nl cta mt-12 inline-flex items-center gap-2 text-[16px]" style={{ animationDelay: '0.45s' }}>
-            <Roll>{t.hero.proLink}</Roll> <Arrow size={16} />
-          </Link>
-        </div>
-      </HeroDepth>
+      <Hero
+        title={t.hero.title} before={t.hero.before} roles={t.hero.roles} after={t.hero.after} arrowLabel={t.hero.arrow}
+        cards={t.heroCards} photos={['hero-left.jpg', 'hero-right.jpg']} photoLabel={t.hero.photo}
+        other={{ href: audienceHref(locale, 'pros'), label: t.hero.proLink }}
+      />
 
       {/* Pick a date, see who is free: the couples' first reason to come */}
       <section id="availability" className="mx-auto max-w-[1180px] scroll-mt-28 px-6 pb-10 pt-[100px] md:pt-[140px]">
