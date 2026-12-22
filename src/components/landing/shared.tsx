@@ -3,30 +3,16 @@ import { Logo } from '@/components/Logo';
 import { CATEGORIES } from '@/lib/categories';
 import { CATEGORY_NAMES_HE } from '@/lib/categoryNamesHe';
 import { ROLE_ICONS } from '@/lib/roleIcons';
-import { DICTS, homeOf, type Brief, type Locale } from '@/lib/i18n';
+import { DICTS, type Brief, type Locale } from '@/lib/i18n';
 import { shortName, toSegments } from '@/lib/sentence';
 import { WaitlistForm } from '@/components/WaitlistForm';
 import type { Kind } from '@/lib/thankYouEmail';
 import { photoUrl } from './photoUrl';
-import { NavShell } from './NavShell';
 
-// Canopy has two front doors, like Airbnb's "find a stay" and "become a host":
-//   couples  → /      and /he       (find and book a team)
-//   pros     → /pros  and /he/pros  (get booked, run the event, get paid)
-export type Audience = 'couples' | 'pros';
-
-export const audienceHref = (locale: Locale, a: Audience) => {
-  const home = homeOf(locale);
-  return a === 'couples' ? home : `${home === '/' ? '' : home}/pros`;
-};
-
-// Nova-style link hover: the word rolls up and out through a soft blur while a copy rolls in from below.
-export const Roll = ({ children }: { children: string }) => (
-  <span className="roll">
-    <span>{children}</span>
-    <span aria-hidden="true">{children}</span>
-  </span>
-);
+export { audienceHref, type Audience } from './audience';
+import { audienceHref, type Audience } from './audience';
+export { Roll } from './Roll';
+import { Roll } from './Roll';
 
 export const Arrow = ({ size = 22 }: { size?: number }) => (
   <svg className="arw rtl:-scale-x-100" width={size} height={(size * 14) / 22} viewBox="0 0 22 14" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M1 7h18M14 2l5 5-5 5" /></svg>
@@ -54,58 +40,6 @@ export function BriefCard({ b, dark = false }: { b: Brief; dark?: boolean }) {
         {toSegments(b.parts).map((s, i) => <span key={i} className={s.muted ? (dark ? 'text-[#A1A1A6]' : 'text-muted') : ''}>{s.text}</span>)}
       </p>
     </div>
-  );
-}
-
-// The two-door switch: "Getting married | For pros". The current side sits on the raised pill.
-function AudienceSwitch({ locale, audience, night, className = '' }: { locale: Locale; audience: Audience; night: boolean; className?: string }) {
-  const t = DICTS[locale].audience;
-  return (
-    <nav aria-label={t.label} className={`gap-1 rounded-full p-1 ${night ? 'bg-white/[0.08]' : 'bg-black/[0.05]'} ${className}`}>
-      {(['couples', 'pros'] as const).map((a) => {
-        const on = a === audience;
-        return (
-          <Link
-            key={a} href={audienceHref(locale, a)} aria-current={on ? 'page' : undefined}
-            className={`press whitespace-nowrap rounded-full px-4 py-2 text-[15px] transition-colors duration-500 ${on
-              ? (night ? 'bg-white text-ink shadow-[0_6px_18px_rgb(0_0_0/0.35)]' : 'bg-white text-ink shadow-[0_1px_2px_rgb(0_0_0/0.06),0_6px_18px_rgb(0_0_0/0.08)]')
-              : (night ? 'text-[#A1A1A6] hover:text-white' : 'text-muted hover:text-ink')}`}
-          >
-            {t[a]}
-          </Link>
-        );
-      })}
-    </nav>
-  );
-}
-
-export function SiteNav({ locale, audience }: { locale: Locale; audience: Audience }) {
-  const t = DICTS[locale];
-  const rtl = locale === 'he';
-  const night = audience === 'pros';
-  const other: Locale = rtl ? 'en' : 'he';
-  const join = audience === 'pros' ? t.pro.nav : t.nav;
-  return (
-    <>
-      <NavShell tone={night ? 'night' : 'light'}>
-        <Link href={audienceHref(locale, audience)} aria-label="Canopy" dir="ltr" className="flex items-center gap-2">
-          <Logo />
-          {night && <span className="hidden rounded-full border border-white/20 px-2 py-0.5 text-[12px] text-[#C9B4FF] sm:inline">{t.pro.badge}</span>}
-        </Link>
-        <AudienceSwitch locale={locale} audience={audience} night={night} className="hidden md:inline-flex" />
-        <div className="flex items-center gap-5 text-[16px] md:gap-7 md:text-[17px]">
-          <a className="nl hidden lg:inline-block" href="#how"><Roll>{t.nav.how}</Roll></a>
-          <Link className="nl" href={audienceHref(other, audience)} hrefLang={other} lang={other} aria-label={t.nav.otherLabel}><Roll>{t.nav.other}</Roll></Link>
-          <a className={`press glow shine magnet rounded-full px-5 py-3 font-medium md:px-7 md:py-3.5 ${night ? 'bg-white text-ink' : 'bg-ink text-white'}`} href="#join">
-            <span className="md:hidden">{join.joinShort}</span><span className="hidden md:inline">{join.join}</span>
-          </a>
-        </div>
-      </NavShell>
-      {/* On phones the switch gets its own row under the nav, so both doors are always visible. */}
-      <div className={`flex justify-center px-4 pt-3 md:hidden ${night ? 'bg-night' : ''}`}>
-        <AudienceSwitch locale={locale} audience={audience} night={night} className="inline-flex" />
-      </div>
-    </>
   );
 }
 
