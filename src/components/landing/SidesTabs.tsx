@@ -14,7 +14,7 @@ export function SidesTabs({ tabs }: { tabs: SideTab[] }) {
         <div className="spot min-w-0 flex-[1_1_420px] rounded-[28px] bg-card p-8 md:p-12">
           <h3 className="mb-7 text-[28px] font-medium leading-[1.1] sm:text-[32px] tracking-[-0.03em] md:text-[40px]">{tab.title}</h3>
           {tab.points.map((p) => (
-            <div key={p} className="flex items-center gap-3.5 border-t border-black/[0.08] py-4 text-[17px] md:text-[19px]">
+            <div key={p} className="flex items-center gap-3.5 border-t border-ink/[0.08] py-4 text-[17px] md:text-[19px]">
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" className="shrink-0"><path d="M4 10.5l4 4 8-9" /></svg>
               {p}
             </div>

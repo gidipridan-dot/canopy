@@ -37,10 +37,10 @@ function AudienceSwitch({ locale, audience, className = '' }: { locale: Locale; 
   }, [k]);
 
   return (
-    <div ref={track} role="navigation" aria-label={t.label} className={`relative gap-1 rounded-full bg-black/[0.05] p-1 ${className}`}>
+    <div ref={track} role="navigation" aria-label={t.label} className={`relative gap-1 rounded-full bg-ink/[0.06] p-1 ${className}`}>
       <span
         aria-hidden="true"
-        className="pill-glide pointer-events-none absolute left-0 top-1 bottom-1 rounded-full bg-white shadow-[0_1px_2px_rgb(0_0_0/0.06),0_6px_18px_rgb(0_0_0/0.08)]"
+        className="pill-glide pointer-events-none absolute left-0 top-1 bottom-1 rounded-full bg-raised shadow-[0_1px_2px_rgb(0_0_0/0.06),0_6px_18px_rgb(0_0_0/0.08)]"
         style={box ? { width: box.w, translate: `${box.x}px 0` } : { opacity: 0 }}
       />
       {(['couples', 'pros'] as const).map((a) => (
@@ -55,20 +55,20 @@ function AudienceSwitch({ locale, audience, className = '' }: { locale: Locale; 
   );
 }
 
-// One header for both sides: same size, same look, same buttons. Only the pill moves.
+// One header for both sides: same size, same buttons, same places. Only the pill moves and the colours turn to night on the pros side.
 export function SiteNav({ locale }: { locale: Locale }) {
   const audience = audienceOf(usePathname() ?? '/');
   if (!audience) return null;
   const t = DICTS[locale];
   const other: Locale = locale === 'he' ? 'en' : 'he';
   return (
-    <NavShell below={<AudienceSwitch locale={locale} audience={audience} className="inline-flex" />}>
+    <NavShell night={audience === 'pros'} below={<AudienceSwitch locale={locale} audience={audience} className="inline-flex" />}>
       <Link href={audienceHref(locale, audience)} aria-label="Canopy" dir="ltr"><Logo /></Link>
       <AudienceSwitch locale={locale} audience={audience} className="hidden md:inline-flex" />
       <div className="flex items-center gap-5 text-[16px] md:gap-7 md:text-[17px]">
         <a className="nl hidden lg:inline-block" href="#how"><Roll>{t.nav.how}</Roll></a>
         <Link className="nl" href={audienceHref(other, audience)} hrefLang={other} lang={other} aria-label={t.nav.otherLabel}><Roll>{t.nav.other}</Roll></Link>
-        <a className="press glow shine magnet rounded-full bg-ink px-5 py-3 font-medium text-white md:px-7 md:py-3.5" href="#join">
+        <a className="press glow shine magnet rounded-full bg-ink px-5 py-3 font-medium text-on-ink md:px-7 md:py-3.5" href="#join">
           <span className="md:hidden">{t.nav.joinShort}</span><span className="hidden md:inline">{t.nav.join}</span>
         </a>
       </div>

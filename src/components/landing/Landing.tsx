@@ -73,7 +73,7 @@ export function Landing({ locale }: { locale: Locale }) {
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgb(0_0_0/0)_30%,rgb(0_0_0/0.35)_60%,rgb(0_0_0/0.72)_100%)]" />
         <div className="reveal-end relative mx-auto flex w-full max-w-[1180px] flex-wrap items-end justify-between gap-6 px-6 pb-20 text-white">
           <h2 className="m-0 max-w-[700px] text-[34px] font-medium sm:text-[40px] leading-[1.04] tracking-[-0.035em] [text-shadow:0_2px_24px_rgb(0_0_0/0.35)] md:text-[64px]">{t.closing.title}</h2>
-          <a href="#join" className="press glow shine magnet cta inline-flex items-center gap-3 rounded-full bg-white px-[30px] py-[18px] text-[18px] font-medium text-ink">
+          <a href="#join" className="press glow shine magnet cta inline-flex items-center gap-3 rounded-full bg-white px-[30px] py-[18px] text-[18px] font-medium text-[#111]">
             {t.closing.cta} <Arrow />
           </a>
         </div>

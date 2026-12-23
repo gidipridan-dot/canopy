@@ -23,7 +23,7 @@ export function ProsLanding({ locale }: { locale: Locale }) {
   const p = t.pro;
 
   return (
-    <div className="overflow-x-clip">
+    <div className="side-pros side-pros-page overflow-x-clip bg-paper">
       <Interactions />
 
       {/* Same composition as the couples' hero; the words, cards and photos are the pros' own */}

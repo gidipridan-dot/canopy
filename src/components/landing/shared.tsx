@@ -90,7 +90,7 @@ export function CategoryRows({ locale }: { locale: Locale }) {
                   {photo
                     ? <span className="cat-tile size-[60px] shrink-0 rounded-[14px] bg-cover bg-center" style={{ backgroundImage: `url(${photo})` }} />
                     : (
-                      <span className="cat-tile flex size-[60px] shrink-0 items-center justify-center rounded-[16px] text-ink/75 shadow-[inset_0_1px_0_rgb(255_255_255/0.7),0_6px_16px_rgb(0_0_0/0.05)]" style={{ background: `linear-gradient(145deg, ${g1}, ${g2})` }}>
+                      <span className="cat-tile flex size-[60px] shrink-0 items-center justify-center rounded-[16px] text-[#111]/75 shadow-[inset_0_1px_0_rgb(255_255_255/0.7),0_6px_16px_rgb(0_0_0/0.05)]" style={{ background: `linear-gradient(145deg, ${g1}, ${g2})` }}>
                         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: ROLE_ICONS[c.slug] ?? '' }} />
                       </span>
                     )}
@@ -132,14 +132,14 @@ export function Bridge({ locale, to, copy }: { locale: Locale; to: Audience; cop
     <section className="mx-auto max-w-[1180px] px-6 pb-16">
       <Link
         href={audienceHref(locale, to)}
-        className={`reveal lift spot cta group flex flex-col gap-8 rounded-[36px] p-8 md:flex-row md:items-end md:justify-between md:p-14 ${night ? 'spot-dark bg-night text-[#F5F5F7]' : 'bg-[linear-gradient(160deg,#E9E2F7,#F6E7DF)] text-ink'}`}
+        className={`reveal lift spot cta group flex flex-col gap-8 rounded-[36px] p-8 md:flex-row md:items-end md:justify-between md:p-14 ${night ? 'spot-dark bg-night text-[#F5F5F7]' : 'bg-[linear-gradient(160deg,#E9E2F7,#F6E7DF)] text-[#111]'}`}
       >
         <div className="max-w-[640px]">
           <p className={`m-0 text-[17px] ${night ? 'text-[#C9B4FF]' : 'text-[#6B5A8E]'}`}>{copy.eyebrow}</p>
           <h2 className="mb-4 mt-3 text-[32px] font-medium leading-[1.05] tracking-[-0.03em] sm:text-[40px] md:text-[52px]">{copy.title}</h2>
-          <p className={`m-0 text-[18px] leading-relaxed ${night ? 'text-[#A1A1A6]' : 'text-muted'}`}>{copy.body}</p>
+          <p className={`m-0 text-[18px] leading-relaxed ${night ? 'text-[#A1A1A6]' : 'text-[#66666B]'}`}>{copy.body}</p>
         </div>
-        <span className={`inline-flex shrink-0 items-center gap-3 self-start rounded-full px-7 py-4 text-[17px] font-medium md:self-auto ${night ? 'bg-white text-ink' : 'bg-ink text-white'}`}>
+        <span className={`inline-flex shrink-0 items-center gap-3 self-start rounded-full px-7 py-4 text-[17px] font-medium md:self-auto ${night ? 'bg-white text-[#111]' : 'bg-[#111] text-white'}`}>
           {copy.cta} <Arrow />
         </span>
       </Link>
@@ -150,7 +150,7 @@ export function Bridge({ locale, to, copy }: { locale: Locale; to: Audience; cop
 export function Footer({ locale }: { locale: Locale }) {
   const t = DICTS[locale];
   return (
-    <footer className="mx-auto flex max-w-[1180px] flex-wrap items-center justify-between gap-4 border-t border-black/[0.08] px-6 pb-12 pt-8 text-[15px] text-muted">
+    <footer className="mx-auto flex max-w-[1180px] flex-wrap items-center justify-between gap-4 border-t border-ink/[0.08] px-6 pb-12 pt-8 text-[15px] text-muted">
       <span className="text-ink" dir="ltr"><Logo /></span>
       <span className="flex gap-5">
         <Link className="nl" href={audienceHref(locale, 'couples')}><Roll>{t.audience.couples}</Roll></Link>

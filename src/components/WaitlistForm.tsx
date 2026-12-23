@@ -20,7 +20,7 @@ export function WaitlistForm({ locale, t, kinds, submit, night = false }: { loca
         {kinds.length > 1 && kinds.map((k, i) => (
           <label key={k} className="press cursor-pointer">
             <input type="radio" name="kind" value={k} defaultChecked={i === 0} className="peer sr-only" />
-            <span className={`block rounded-full px-4 py-2.5 text-[15px] transition-[background-color,color,box-shadow] duration-500 ${night ? 'bg-white/[0.08] text-[#A1A1A6]' : 'bg-pill text-muted'} peer-checked:bg-white peer-checked:text-ink peer-checked:shadow-[0_1px_2px_rgb(0_0_0/0.06),0_6px_18px_rgb(0_0_0/0.08)] peer-focus-visible:outline-2 peer-focus-visible:outline-violet`}>
+            <span className={`block rounded-full px-4 py-2.5 text-[15px] transition-[background-color,color,box-shadow] duration-500 ${night ? 'bg-white/[0.08] text-[#A1A1A6]' : 'bg-pill text-muted'} peer-checked:bg-raised peer-checked:text-ink peer-checked:shadow-[0_1px_2px_rgb(0_0_0/0.06),0_6px_18px_rgb(0_0_0/0.08)] peer-focus-visible:outline-2 peer-focus-visible:outline-violet`}>
               {t.options[k]}
             </span>
           </label>
@@ -29,11 +29,11 @@ export function WaitlistForm({ locale, t, kinds, submit, night = false }: { loca
       <div className="flex flex-col gap-3 sm:flex-row">
         <label className="sr-only" htmlFor="email">{t.email}</label>
         <input id="email" name="email" type="email" required autoComplete="email" placeholder={t.emailPh} dir="ltr"
-          className="h-14 rounded-full sm:flex-1 border border-black/10 bg-white text-ink px-6 text-[17px] outline-none transition-[border-color,box-shadow] duration-500 focus:border-violet focus:shadow-[0_0_0_5px_rgb(201_180_255/0.35)] rtl:text-right" />
+          className="h-14 rounded-full sm:flex-1 border border-ink/10 bg-raised text-ink px-6 text-[17px] outline-none transition-[border-color,box-shadow] duration-500 focus:border-violet focus:shadow-[0_0_0_5px_rgb(201_180_255/0.35)] rtl:text-right" />
         <label className="sr-only" htmlFor="city">{t.city}</label>
         <input id="city" name="city" placeholder={t.cityPh} dir="auto" autoComplete="address-level2"
-          className="h-14 rounded-full border border-black/10 bg-white px-6 text-ink text-[17px] outline-none transition-[border-color,box-shadow] duration-500 focus:border-violet focus:shadow-[0_0_0_5px_rgb(201_180_255/0.35)] sm:w-48" />
-        <button disabled={pending} className={`press glow shine h-14 shrink-0 whitespace-nowrap rounded-full px-8 text-[17px] font-medium disabled:opacity-60 ${night ? 'bg-white text-ink' : 'bg-ink text-white'}`}>
+          className="h-14 rounded-full border border-ink/10 bg-raised px-6 text-ink text-[17px] outline-none transition-[border-color,box-shadow] duration-500 focus:border-violet focus:shadow-[0_0_0_5px_rgb(201_180_255/0.35)] sm:w-48" />
+        <button disabled={pending} className={`press glow shine h-14 shrink-0 whitespace-nowrap rounded-full px-8 text-[17px] font-medium disabled:opacity-60 ${night ? 'bg-white text-ink' : 'bg-ink text-on-ink'}`}>
           {pending ? t.pending : submit ?? t.submit}
         </button>
       </div>
