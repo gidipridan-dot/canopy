@@ -123,30 +123,6 @@ export function JoinSection({ locale, copy, kinds, submit, night = false }: { lo
   );
 }
 
-type BridgeCopy = { eyebrow: string; title: string; body: string; cta: string };
-
-// The door to the other side, near the end of each page ("Become a host" / "Find a stay").
-export function Bridge({ locale, to, copy }: { locale: Locale; to: Audience; copy: BridgeCopy }) {
-  const night = to === 'pros';
-  return (
-    <section className="mx-auto max-w-[1180px] px-6 pb-16">
-      <Link
-        href={audienceHref(locale, to)}
-        className={`reveal lift spot cta group flex flex-col gap-8 rounded-[36px] p-8 md:flex-row md:items-end md:justify-between md:p-14 ${night ? 'spot-dark bg-night text-[#F5F5F7]' : 'bg-[linear-gradient(160deg,#E9E2F7,#F6E7DF)] text-[#111]'}`}
-      >
-        <div className="max-w-[640px]">
-          <p className={`m-0 text-[17px] ${night ? 'text-[#C9B4FF]' : 'text-[#6B5A8E]'}`}>{copy.eyebrow}</p>
-          <h2 className="mb-4 mt-3 text-[32px] font-medium leading-[1.05] tracking-[-0.03em] sm:text-[40px] md:text-[52px]">{copy.title}</h2>
-          <p className={`m-0 text-[18px] leading-relaxed ${night ? 'text-[#A1A1A6]' : 'text-[#66666B]'}`}>{copy.body}</p>
-        </div>
-        <span className={`inline-flex shrink-0 items-center gap-3 self-start rounded-full px-7 py-4 text-[17px] font-medium md:self-auto ${night ? 'bg-white text-[#111]' : 'bg-[#111] text-white'}`}>
-          {copy.cta} <Arrow />
-        </span>
-      </Link>
-    </section>
-  );
-}
-
 export function Footer({ locale }: { locale: Locale }) {
   const t = DICTS[locale];
   return (

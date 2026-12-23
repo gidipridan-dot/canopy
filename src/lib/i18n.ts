@@ -19,7 +19,6 @@ const en = {
   audience: { label: 'Choose your side of Canopy', couples: 'Getting married', pros: 'For pros' },
   hero: {
     title: 'Your whole wedding team, under one canopy.',
-    proLink: 'Wedding pro? See Canopy for pros',
     before: 'Find the',
     after: 'perfect for you',
     roles: ['Wedding Photographer', 'DJ', 'Venue', 'Event Producer', 'Florist', 'Videographer', 'Bar Team'],
@@ -216,13 +215,6 @@ const en = {
     },
   },
   closing: { title: 'Every wedding deserves a great crew.', cta: 'Join the waitlist', photo: 'Full-width wedding photo' },
-  // Couples' page: the door to the pros side.
-  toPros: {
-    eyebrow: 'For wedding pros',
-    title: 'Your next wedding, booked.',
-    body: 'Photographers, DJs, producers, venues and 60 more roles: briefs that fit your free dates, and payment within 48 hours of the event.',
-    cta: 'Canopy for pros',
-  },
   // The pros side of the site (/pros): its own promise, its own steps and its own waitlist.
   pro: {
     meta: {
@@ -235,7 +227,6 @@ const en = {
       roles: ['Wedding Photographer', 'DJ', 'Florist', 'Videographer', 'Bar Team', 'Makeup Artist', 'Chef'],
       after: 'on Canopy',
       cta: 'Join as a pro',
-      coupleLink: 'Getting married? See Canopy for couples',
     },
     sides: { eyebrow: 'One home for every pro', title: 'Built for the people who make the day.' },
     steps: [
@@ -259,12 +250,6 @@ const en = {
       body: 'We are opening in Tel Aviv with a curated roster of pros. Join the waitlist and we will reach out before launch.',
       submit: 'Join as a pro',
     },
-    toCouples: {
-      eyebrow: 'Getting married?',
-      title: 'Find your whole team in one place.',
-      body: 'Pick your date and budget and see who is free, with a crew that has worked together before.',
-      cta: 'Canopy for couples',
-    },
   },
   footer: { launching: 'Launching in Tel Aviv · Coming worldwide' },
 };
@@ -280,7 +265,6 @@ const he: Dict = {
   audience: { label: 'בחרו את הצד שלכם ב-Canopy', couples: 'מתחתנים', pros: 'לספקים' },
   hero: {
     title: 'כל הצוות של החתונה שלכם, תחת חופה אחת.',
-    proLink: 'ספקי חתונות? לעמוד של הספקים',
     before: 'כאן תמצאו',
     after: 'מושלם עבורכם',
     roles: ['צלם חתונות', 'די־ג׳יי', 'מקום לאירוע', 'מפיק אירועים', 'מעצב פרחים', 'צלם וידאו', 'צוות בר'],
@@ -475,12 +459,6 @@ const he: Dict = {
     },
   },
   closing: { title: 'כל חתונה ראויה לצוות מעולה.', cta: 'הצטרפו לרשימת ההמתנה', photo: 'תמונת חתונה ברוחב מלא' },
-  toPros: {
-    eyebrow: 'לספקי חתונות',
-    title: 'החתונה הבאה שלך, כבר בלוח.',
-    body: 'צלמים, די־ג׳ייז, מפיקים, מקומות אירוע ועוד 60 תחומים: בריפים שמתאימים לתאריכים הפנויים שלך, ותשלום תוך 48 שעות מהאירוע.',
-    cta: 'Canopy לספקים',
-  },
   pro: {
     meta: {
       title: 'Canopy לספקים — עבודות בתאריכים שבהם אתם פנויים',
@@ -492,7 +470,6 @@ const he: Dict = {
       roles: ['צלם חתונות', 'די־ג׳יי', 'מעצב פרחים', 'צלם וידאו', 'צוות בר', 'מאפרת', 'שף'],
       after: 'ב-Canopy',
       cta: 'הצטרפו כספקים',
-      coupleLink: 'מתחתנים? לעמוד של הזוגות',
     },
     sides: { eyebrow: 'בית אחד לכל ספק', title: 'בנוי לאנשים שעושים את היום.' },
     steps: [
@@ -515,12 +492,6 @@ const he: Dict = {
       title: 'הצטרפו לצוות הראשון.',
       body: 'אנחנו נפתחים בתל אביב עם נבחרת של ספקים. הצטרפו לרשימת ההמתנה ונחזור אליכם לפני ההשקה.',
       submit: 'הצטרפו כספקים',
-    },
-    toCouples: {
-      eyebrow: 'מתחתנים?',
-      title: 'כל הצוות שלכם, במקום אחד.',
-      body: 'בוחרים תאריך ותקציב ורואים מי פנוי, עם צוות שכבר עבד יחד.',
-      cta: 'Canopy לזוגות',
     },
   },
   footer: { launching: 'עולים לאוויר בתל אביב · ובהמשך בכל העולם' },

@@ -6,7 +6,7 @@ import { ToolkitTabs } from './ToolkitTabs';
 import { Availability } from './Availability';
 import { Quotes } from './Quotes';
 import { Interactions } from './Interactions';
-import { Arrow, Bridge, CategoryRows, Footer, JoinSection, audienceHref } from './shared';
+import { Arrow, CategoryRows, Footer, JoinSection } from './shared';
 import { Hero } from './Hero';
 import { Crew, EventRoom, Stats, Steps, Trust } from './sections';
 
@@ -28,7 +28,6 @@ export function Landing({ locale }: { locale: Locale }) {
       <Hero
         title={t.hero.title} before={t.hero.before} roles={t.hero.roles} after={t.hero.after} arrowLabel={t.hero.arrow}
         cards={t.heroCards} photos={['hero-left.jpg', 'hero-right.jpg']} photoLabel={t.hero.photo}
-        other={{ href: audienceHref(locale, 'pros'), label: t.hero.proLink }}
       />
 
       {/* Pick a date, see who is free: the couples' first reason to come */}
@@ -64,8 +63,6 @@ export function Landing({ locale }: { locale: Locale }) {
       {SHOW_SAMPLE_QUOTES && <Quotes q={{ ...t.quotes, items: COUPLE_QUOTES.map((i) => t.quotes.items[i]) }} />}
 
       <JoinSection locale={locale} copy={t.join} kinds={['couple']} />
-
-      <Bridge locale={locale} to="pros" copy={t.toPros} />
 
       {/* Closing full-width photo that slowly zooms out as it scrolls past */}
       <section className="relative flex h-[560px] items-end overflow-hidden md:h-[720px]">

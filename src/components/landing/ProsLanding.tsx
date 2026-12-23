@@ -4,7 +4,7 @@ import { Showcase } from './Showcase';
 import { SidesTabs } from './SidesTabs';
 import { Quotes } from './Quotes';
 import { Interactions } from './Interactions';
-import { Bridge, CategoryRows, Footer, JoinSection, audienceHref } from './shared';
+import { CategoryRows, Footer, JoinSection } from './shared';
 import { Hero } from './Hero';
 import { Crew, EventRoom, Stats, Steps, Trust } from './sections';
 
@@ -30,7 +30,6 @@ export function ProsLanding({ locale }: { locale: Locale }) {
       <Hero
         title={p.hero.title} before={p.hero.before} roles={p.hero.roles} after={p.hero.after} arrowLabel={p.hero.cta}
         cards={t.briefs} photos={['wedding-3.jpg', 'wedding-4.jpg']} photoLabel={t.hero.photo}
-        other={{ href: audienceHref(locale, 'couples'), label: p.hero.coupleLink }}
       />
 
       <Steps steps={p.steps} id="how" />
@@ -61,8 +60,6 @@ export function ProsLanding({ locale }: { locale: Locale }) {
       {SHOW_SAMPLE_QUOTES && <Quotes q={{ ...t.quotes, items: PRO_QUOTES.map((i) => t.quotes.items[i]) }} />}
 
       <JoinSection locale={locale} copy={p.join} kinds={['pro', 'producer', 'venue']} submit={p.join.submit} />
-
-      <Bridge locale={locale} to="couples" copy={p.toCouples} />
 
       <Footer locale={locale} />
     </div>

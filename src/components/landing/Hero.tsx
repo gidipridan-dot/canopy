@@ -1,11 +1,9 @@
-import Link from 'next/link';
 import { RoleRotator } from '@/components/RoleRotator';
 import type { Brief } from '@/lib/i18n';
 import { Photo } from './Photo';
 import { photoUrl } from './photoUrl';
 import { HeroDepth } from './HeroDepth';
-import { Arrow, BRIEF_SPOTS, BriefCard } from './shared';
-import { Roll } from './Roll';
+import { BRIEF_SPOTS, BriefCard } from './shared';
 
 type Props = {
   title: string;
@@ -16,13 +14,12 @@ type Props = {
   cards: Brief[];
   photos: [string, string];
   photoLabel: string;
-  other: { href: string; label: string };
 };
 
 // The hero, in one composition for both sides, so switching between couples and pros never jumps:
 // same photos frame, same floating cards, same headline size, same rotating line.
 // Only the words, the cards and the photos change.
-export function Hero({ title, before, roles, after, arrowLabel, cards, photos, photoLabel, other }: Props) {
+export function Hero({ title, before, roles, after, arrowLabel, cards, photos, photoLabel }: Props) {
   return (
     <HeroDepth className="relative flex min-h-[640px] flex-col items-center justify-center px-6 py-24 text-center md:h-[900px] md:py-0">
       <div className="depth absolute start-0 top-[300px] hidden lg:block" style={{ '--d': 0.7 } as React.CSSProperties}>
@@ -60,10 +57,6 @@ export function Hero({ title, before, roles, after, arrowLabel, cards, photos, p
             </a>
           </span>
         </div>
-        {/* The quiet door to the other side, like Airbnb's "Become a host" */}
-        <Link href={other.href} className="anim-rise nl cta mt-12 inline-flex items-center gap-2 text-[16px]" style={{ animationDelay: '0.45s' }}>
-          <Roll>{other.label}</Roll> <Arrow size={16} />
-        </Link>
       </div>
     </HeroDepth>
   );
