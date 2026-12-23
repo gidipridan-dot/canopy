@@ -12,8 +12,6 @@ import { Crew, EventRoom, Stats, Steps, Trust } from './sections';
 const SHOW_SAMPLE_QUOTES = process.env.VERCEL_ENV !== 'production';
 // The pros' sample quotes (indexes into quotes.items): photographer, producer, DJ, venue.
 const PRO_QUOTES = [1, 2, 4, 5];
-// The "who it's for" tabs on this side: creatives first, then producers and venues (indexes into sides.tabs).
-const PRO_SIDES = [3, 1, 2];
 
 // The pros' front door (/pros and /he/pros), after Airbnb's "become a host" and Uber's "drive".
 // Same header and same compositions as the couples' page, so switching sides never jumps (Gidi),
@@ -40,7 +38,7 @@ export function ProsLanding({ locale }: { locale: Locale }) {
       <section className="mx-auto max-w-[1180px] px-6 pb-10 pt-20 md:pt-[120px]">
         <p className="reveal m-0 text-[17px] text-muted">{p.sides.eyebrow}</p>
         <h2 className="reveal mb-10 mt-3 text-[34px] font-medium leading-[1.05] tracking-[-0.03em] sm:text-[40px] md:text-[56px]">{p.sides.title}</h2>
-        <SidesTabs tabs={PRO_SIDES.map((i) => t.sides.tabs[i])} />
+        <SidesTabs tabs={t.sides.tabs} />
       </section>
 
       <Stats locale={locale} withPayout />
