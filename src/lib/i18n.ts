@@ -19,7 +19,7 @@ const en = {
   audience: { label: 'Choose your side of Canopy', couples: 'Getting married', pros: 'For pros' },
   hero: {
     title: 'Your whole wedding team, under one canopy.',
-    proLink: 'Wedding pro? Get booked on Canopy',
+    proLink: 'Wedding pro? See Canopy for pros',
     before: 'Find the',
     after: 'perfect for you',
     roles: ['Wedding Photographer', 'DJ', 'Venue', 'Event Producer', 'Florist', 'Videographer', 'Bar Team'],
@@ -235,7 +235,7 @@ const en = {
       roles: ['Wedding Photographer', 'DJ', 'Florist', 'Videographer', 'Bar Team', 'Makeup Artist', 'Chef'],
       after: 'on Canopy',
       cta: 'Join as a pro',
-      coupleLink: 'Getting married? Find your team on Canopy',
+      coupleLink: 'Getting married? See Canopy for couples',
     },
     sides: { eyebrow: 'One home for every pro', title: 'Built for the people who make the day.' },
     steps: [
@@ -280,7 +280,7 @@ const he: Dict = {
   audience: { label: 'בחרו את הצד שלכם ב-Canopy', couples: 'מתחתנים', pros: 'לספקים' },
   hero: {
     title: 'כל הצוות של החתונה שלכם, תחת חופה אחת.',
-    proLink: 'ספקי חתונות? קבלו עבודות דרך Canopy',
+    proLink: 'ספקי חתונות? לעמוד של הספקים',
     before: 'כאן תמצאו',
     after: 'מושלם עבורכם',
     roles: ['צלם חתונות', 'די־ג׳יי', 'מקום לאירוע', 'מפיק אירועים', 'מעצב פרחים', 'צלם וידאו', 'צוות בר'],
@@ -492,7 +492,7 @@ const he: Dict = {
       roles: ['צלם חתונות', 'די־ג׳יי', 'מעצב פרחים', 'צלם וידאו', 'צוות בר', 'מאפרת', 'שף'],
       after: 'ב-Canopy',
       cta: 'הצטרפו כספקים',
-      coupleLink: 'מתחתנים? מצאו את הצוות שלכם ב-Canopy',
+      coupleLink: 'מתחתנים? לעמוד של הזוגות',
     },
     sides: { eyebrow: 'בית אחד לכל ספק', title: 'בנוי לאנשים שעושים את היום.' },
     steps: [
