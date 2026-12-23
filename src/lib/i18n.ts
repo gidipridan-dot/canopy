@@ -7,7 +7,10 @@ export const dirOf = (l: Locale) => (l === 'he' ? 'rtl' : 'ltr');
 export const homeOf = (l: Locale) => (l === 'he' ? '/he' : '/');
 
 export type Brief = { who: string; meta?: string; initials: string; tint: string; ink: string; parts: string[] };
-export type SideTab = { label: string; title: string; points: string[]; chipA: string; chipAMeta: string; chipB: string; chipBMeta: string };
+// A pro side's tab: what that kind of pro gets, and a glimpse of their screen in the app.
+// A row's `hot` marks the one that needs them now.
+export type SideRow = { a: string; b: string; tag: string; hot?: boolean };
+export type SideTab = { label: string; title: string; points: string[]; screen: { title: string; caption: string; rows: SideRow[] } };
 
 const en = {
   meta: {
@@ -53,10 +56,31 @@ const en = {
     eyebrow: 'One canopy. Everyone on it.',
     title: 'Built for every side of the day.',
     tabs: [
-      { label: 'Couples', title: 'Your whole team, in one place.', points: ['A curated team that has worked together before', 'One budget, one timeline, one chat', 'Payments held safely until delivery'], chipA: 'Photographer · Lior K.', chipAMeta: 'Booked', chipB: 'DJ · 3 offers', chipBMeta: 'Compare' },
-      { label: 'Producers', title: 'Your back office, finally.', points: ['Build a crew in minutes', 'Live run sheets and call times', 'Pay the whole crew in one tap'], chipA: 'Crew for 06/12', chipAMeta: '8 / 8 confirmed', chipB: 'Crew payouts', chipBMeta: 'Ready' },
-      { label: 'Venues', title: 'Fill your open dates.', points: ['Couples who match your venue', 'A calendar that sells open dates', 'Manage your preferred vendors'], chipA: 'Saturday 14/09', chipAMeta: '3 requests', chipB: 'Preferred vendors', chipBMeta: '12' },
-      { label: 'Creatives', title: 'Your stage, and your next job.', points: ['A portfolio made for weddings', 'Briefs from couples and producers', 'Paid within 48 hours of the event'], chipA: 'New brief · Jaffa', chipAMeta: '18/10', chipB: 'Payout', chipBMeta: 'Sent' },
+      {
+        label: 'Creatives', title: 'Your stage, and your next job.', points: ['A portfolio made for weddings', 'Briefs from couples and producers', 'Paid within 48 hours of the event'],
+        screen: { title: 'Your week', caption: 'What a photographer, DJ or florist sees in Canopy', rows: [
+          { a: 'New brief · Jaffa', b: 'DJ for a garden wedding · 18/10', tag: 'You are free', hot: true },
+          { a: 'Quote sent · Maya & Tom', b: 'Photography, 8 hours · 06/12', tag: 'Waiting' },
+          { a: 'Payout · Dana & Shai', b: 'Released after the wedding on 02/11', tag: '₪6,600' },
+        ] },
+      },
+      {
+        label: 'Producers', title: 'Your back office, finally.', points: ['Build a crew in minutes', 'Live run sheets and call times', 'Pay the whole crew in one tap'],
+        screen: { title: 'Crew for Saturday 06/12', caption: 'What a producer or planner sees in Canopy', rows: [
+          { a: 'Photo + film', b: 'Lior K. and Yoni A.', tag: 'Confirmed' },
+          { a: 'DJ', b: 'Noa B.', tag: 'Confirmed' },
+          { a: 'Bar', b: '2 offers to compare', tag: 'Choose', hot: true },
+          { a: 'Crew payouts', b: '8 people, one tap', tag: 'Ready' },
+        ] },
+      },
+      {
+        label: 'Venues', title: 'Fill your open dates.', points: ['Couples who match your venue', 'A calendar that sells open dates', 'Manage your preferred vendors'],
+        screen: { title: 'Open dates', caption: 'What a venue sees in Canopy', rows: [
+          { a: 'Saturday 14/09', b: '3 couples asked about this date', tag: '3 requests', hot: true },
+          { a: 'Friday 03/10', b: 'Shown to couples looking for October', tag: 'Open' },
+          { a: 'Preferred vendors', b: 'Pros you recommend to your couples', tag: '12' },
+        ] },
+      },
     ] as SideTab[],
   },
   steps: [
@@ -297,10 +321,31 @@ const he: Dict = {
     eyebrow: 'חופה אחת. כולם מתחתיה.',
     title: 'בנוי לכל מי שעושה את היום.',
     tabs: [
-      { label: 'זוגות', title: 'כל הצוות שלכם, במקום אחד.', points: ['צוות נבחר שכבר עבד יחד', 'תקציב אחד, לוח זמנים אחד, צ׳אט אחד', 'התשלום מוחזק בבטחה עד המסירה'], chipA: 'צלם · ליאור כ.', chipAMeta: 'הוזמן', chipB: 'די־ג׳יי · 3 הצעות', chipBMeta: 'השוואה' },
-      { label: 'מפיקים', title: 'סוף סוף, משרד אחורי אמיתי.', points: ['בונים צוות בכמה דקות', 'לוח זמנים חי ושעות הגעה', 'משלמים לכל הצוות בלחיצה אחת'], chipA: 'צוות ל־06/12', chipAMeta: '8 / 8 אישרו', chipB: 'תשלומים לצוות', chipBMeta: 'מוכן' },
-      { label: 'מקומות אירוע', title: 'ממלאים את התאריכים הפנויים.', points: ['זוגות שמתאימים למקום שלכם', 'יומן שמוכר תאריכים פנויים', 'ניהול ספקים מועדפים'], chipA: 'שבת 14/09', chipAMeta: '3 פניות', chipB: 'ספקים מועדפים', chipBMeta: '12' },
-      { label: 'יוצרים', title: 'הבמה שלכם, והעבודה הבאה.', points: ['תיק עבודות שנבנה לחתונות', 'בריפים מזוגות וממפיקים', 'תשלום תוך 48 שעות מהאירוע'], chipA: 'בריף חדש · יפו', chipAMeta: '18/10', chipB: 'תשלום', chipBMeta: 'נשלח' },
+      {
+        label: 'יוצרים', title: 'הבמה שלכם, והעבודה הבאה.', points: ['תיק עבודות שנבנה לחתונות', 'בריפים מזוגות וממפיקים', 'תשלום תוך 48 שעות מהאירוע'],
+        screen: { title: 'השבוע שלכם', caption: 'מה צלם, די־ג׳יי או מעצבת פרחים רואים ב-Canopy', rows: [
+          { a: 'בריף חדש · יפו', b: 'די־ג׳יי לחתונה בגינה · 18/10', tag: 'אתם פנויים', hot: true },
+          { a: 'הצעה נשלחה · מאיה ותום', b: 'צילום, 8 שעות · 06/12', tag: 'ממתין' },
+          { a: 'תשלום · דנה ושי', b: 'שוחרר אחרי החתונה ב־02/11', tag: '₪6,600' },
+        ] },
+      },
+      {
+        label: 'מפיקים', title: 'סוף סוף, משרד אחורי אמיתי.', points: ['בונים צוות בכמה דקות', 'לוח זמנים חי ושעות הגעה', 'משלמים לכל הצוות בלחיצה אחת'],
+        screen: { title: 'צוות לשבת 06/12', caption: 'מה מפיק או מתכננת אירועים רואים ב-Canopy', rows: [
+          { a: 'סטילס + וידאו', b: 'ליאור כ. ויוני א.', tag: 'אישרו' },
+          { a: 'די־ג׳יי', b: 'נועה ב.', tag: 'אישרה' },
+          { a: 'בר', b: '2 הצעות להשוואה', tag: 'לבחור', hot: true },
+          { a: 'תשלומים לצוות', b: '8 אנשים, לחיצה אחת', tag: 'מוכן' },
+        ] },
+      },
+      {
+        label: 'מקומות אירוע', title: 'ממלאים את התאריכים הפנויים.', points: ['זוגות שמתאימים למקום שלכם', 'יומן שמוכר תאריכים פנויים', 'ניהול ספקים מועדפים'],
+        screen: { title: 'תאריכים פנויים', caption: 'מה מקום אירוע רואה ב-Canopy', rows: [
+          { a: 'שבת 14/09', b: '3 זוגות שאלו על התאריך', tag: '3 פניות', hot: true },
+          { a: 'שישי 03/10', b: 'מוצג לזוגות שמחפשים באוקטובר', tag: 'פנוי' },
+          { a: 'ספקים מועדפים', b: 'אנשי מקצוע שאתם ממליצים עליהם', tag: '12' },
+        ] },
+      },
     ],
   },
   steps: [
