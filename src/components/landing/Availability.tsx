@@ -69,7 +69,7 @@ export function Availability({ a, rtl }: { a: A; rtl: boolean }) {
                 <span className="block truncate text-[14px] text-muted">{p.role} · <span dir="ltr">{shekels(p.price)}</span></span>
               </span>
               {p.free ? (
-                <span className="shrink-0 rounded-full bg-white px-3 py-1.5 text-[13px] text-ink shadow-[0_1px_2px_rgb(0_0_0/0.06),0_6px_18px_rgb(0_0_0/0.06)]">
+                <span className="shrink-0 rounded-full bg-raised px-3 py-1.5 text-[13px] text-ink shadow-[0_1px_2px_rgb(0_0_0/0.06),0_6px_18px_rgb(0_0_0/0.06)]">
                   <span className="me-1.5 inline-block size-1.5 rounded-full bg-[#34C759] align-middle" aria-hidden="true" />{a.free}
                 </span>
               ) : (

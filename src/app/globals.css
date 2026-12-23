@@ -8,6 +8,9 @@
   --color-ink: #111111;
   --color-muted: #66666b;
   --color-pill: #e4e4e4;
+  /* A raised surface (the selected pill, inputs) and the text on an ink button. */
+  --color-raised: #ffffff;
+  --color-on-ink: #ffffff;
   --color-lilac: #d9c6ff;
   --color-lilac-strong: #c9b4ff;
   --color-violet: #7a55d6;
@@ -19,7 +22,27 @@
 }
 
 html { -webkit-font-smoothing: antialiased; }
-body { background: var(--color-paper); color: var(--color-ink); }
+body { background: var(--color-paper); color: var(--color-ink); transition: background-color 0.8s var(--ease-out-soft), color 0.8s var(--ease-out-soft); }
+
+/* The pros side: the same page, the same places and sizes, in night colours.
+   Only the colour changes when moving between couples and pros (Gidi). */
+.side-pros {
+  --color-paper: #0b0b0c;
+  --color-card: #1c1c1e;
+  --color-ink: #f5f5f7;
+  --color-muted: #a1a1a6;
+  --color-pill: #2c2c2e;
+  --color-raised: #3a3a3c;
+  --color-on-ink: #111111;
+  color: var(--color-ink);
+}
+html:has(.side-pros-page), body:has(.side-pros-page) { background: #0b0b0c; color: #f5f5f7; }
+.side-pros .nav-shell { background: rgb(28 28 30 / 0.72); box-shadow: 0 8px 30px rgb(0 0 0 / 0.35), inset 0 0 0 1px rgb(255 255 255 / 0.06); }
+.side-pros .nav-shell[data-scrolled] { background: rgb(28 28 30 / 0.62); box-shadow: 0 12px 40px rgb(0 0 0 / 0.3), inset 0 0 0 1px rgb(255 255 255 / 0.1); }
+.side-pros .rotator { background: #1c1c1e; border-color: rgb(255 255 255 / 0.4); }
+.side-pros .rotator::before { background: radial-gradient(closest-side, rgb(122 85 214 / 0.22), rgb(122 85 214 / 0) 100%); }
+.side-pros .rotator:hover { border-color: rgb(255 255 255 / 0.75); }
+.side-pros .bg-night { background: #141416; }
 
 /* No single word left alone on a headline line. */
 h1, h2, h3 { text-wrap: balance; }
@@ -79,14 +102,14 @@ p { text-wrap: pretty; }
 .nl:hover .roll > span + span, .nl:focus-visible .roll > span + span { filter: none; opacity: 1; }
 
 /* Frosted nav: settles into clearer, slimmer glass once the page scrolls. */
-.nav-shell { background: rgb(228 228 228 / 0.72); box-shadow: 0 8px 30px rgb(0 0 0 / 0.06); transition: max-width 1s var(--ease-out-soft), background-color 1s, box-shadow 1s; }
+.nav-shell { background: rgb(228 228 228 / 0.72); box-shadow: 0 8px 30px rgb(0 0 0 / 0.06); transition: max-width 1s var(--ease-out-soft), background-color 0.8s var(--ease-out-soft), box-shadow 0.8s; }
 .nav-shell[data-scrolled] { max-width: 980px; background: rgb(246 246 246 / 0.62); box-shadow: 0 12px 40px rgb(0 0 0 / 0.08), inset 0 0 0 1px rgb(255 255 255 / 0.55); }
 
 /* Primary buttons: the glow breathes wider on hover, and a soft light sweeps across. */
 .glow:hover { box-shadow: 0 0 0 8px rgb(196 176 255 / 0.32), 0 14px 46px rgb(160 130 255 / 0.6); }
 .shine { position: relative; overflow: hidden; isolation: isolate; }
 .shine::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 0.28) 50%, transparent 70%); translate: -110% 0; transition: translate 1.2s var(--ease-out-soft); }
-.bg-white.shine::after { background: linear-gradient(105deg, transparent 30%, rgb(201 180 255 / 0.45) 50%, transparent 70%); }
+.bg-white.shine::after, .side-pros .bg-ink.shine::after { background: linear-gradient(105deg, transparent 30%, rgb(201 180 255 / 0.45) 50%, transparent 70%); }
 .shine:hover::after { translate: 110% 0; }
 .magnet { translate: var(--tx, 0) var(--ty, 0); }
 

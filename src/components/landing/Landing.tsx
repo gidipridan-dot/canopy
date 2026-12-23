@@ -6,7 +6,7 @@ import { ToolkitTabs } from './ToolkitTabs';
 import { Availability } from './Availability';
 import { Quotes } from './Quotes';
 import { Interactions } from './Interactions';
-import { Arrow, Bridge, CategoryRows, Footer, JoinSection, audienceHref } from './shared';
+import { Arrow, CategoryRows, Footer, JoinSection } from './shared';
 import { Hero } from './Hero';
 import { Crew, EventRoom, Stats, Steps, Trust } from './sections';
 
@@ -28,7 +28,6 @@ export function Landing({ locale }: { locale: Locale }) {
       <Hero
         title={t.hero.title} before={t.hero.before} roles={t.hero.roles} after={t.hero.after} arrowLabel={t.hero.arrow}
         cards={t.heroCards} photos={['hero-left.jpg', 'hero-right.jpg']} photoLabel={t.hero.photo}
-        other={{ href: audienceHref(locale, 'pros'), label: t.hero.proLink }}
       />
 
       {/* Pick a date, see who is free: the couples' first reason to come */}
@@ -65,15 +64,13 @@ export function Landing({ locale }: { locale: Locale }) {
 
       <JoinSection locale={locale} copy={t.join} kinds={['couple']} />
 
-      <Bridge locale={locale} to="pros" copy={t.toPros} />
-
       {/* Closing full-width photo that slowly zooms out as it scrolls past */}
       <section className="relative flex h-[560px] items-end overflow-hidden md:h-[720px]">
         <Photo src={photoUrl('closing.jpg')} color="#3A3632" label={t.closing.photo} className="zoom absolute inset-0" />
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgb(0_0_0/0)_30%,rgb(0_0_0/0.35)_60%,rgb(0_0_0/0.72)_100%)]" />
         <div className="reveal-end relative mx-auto flex w-full max-w-[1180px] flex-wrap items-end justify-between gap-6 px-6 pb-20 text-white">
           <h2 className="m-0 max-w-[700px] text-[34px] font-medium sm:text-[40px] leading-[1.04] tracking-[-0.035em] [text-shadow:0_2px_24px_rgb(0_0_0/0.35)] md:text-[64px]">{t.closing.title}</h2>
-          <a href="#join" className="press glow shine magnet cta inline-flex items-center gap-3 rounded-full bg-white px-[30px] py-[18px] text-[18px] font-medium text-ink">
+          <a href="#join" className="press glow shine magnet cta inline-flex items-center gap-3 rounded-full bg-white px-[30px] py-[18px] text-[18px] font-medium text-[#111]">
             {t.closing.cta} <Arrow />
           </a>
         </div>

@@ -32,10 +32,10 @@ export function Showcase({ s }: { s: Dict['showcase'] }) {
         ))}
 
         {/* Centre card: the work and who made it */}
-        <figure className="reveal-step lift relative z-10 m-0 w-full max-w-[360px] rounded-[30px] bg-white p-3 shadow-[0_40px_80px_rgb(0_0_0/0.16)]">
+        <figure className="reveal-step lift relative z-10 m-0 w-full max-w-[360px] rounded-[30px] bg-raised p-3 shadow-[0_40px_80px_rgb(0_0_0/0.16)]">
           <Photo src={photoUrl('wedding-1.jpg')} color="#D8D2CA" label={s.photo} className="aspect-[4/5] w-full rounded-[22px]" />
           <figcaption className="flex items-center gap-3 px-2 pb-2 pt-4">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-ink text-[13px] font-semibold text-white" dir="ltr">FAM</span>
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-ink text-[13px] font-semibold text-on-ink" dir="ltr">FAM</span>
             <span className="min-w-0">
               <span className="block truncate text-[16px] font-medium">{s.cardTitle}</span>
               <span className="block truncate text-[14px] text-muted"><span dir="ltr">{s.who}</span> · {s.role}</span>

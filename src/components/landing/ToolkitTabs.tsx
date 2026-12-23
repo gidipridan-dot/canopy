@@ -32,7 +32,7 @@ export function ToolkitTabs({ t, side }: { t: T; side: 'couples' | 'pros' }) {
           <div className="mt-4 flex flex-col gap-2">
             {t.post.checks.map((c) => (
               <div key={c} className="flex items-center gap-2.5 rounded-xl bg-[#1C1C1E] px-3 py-2.5 text-[13px]">
-                <span className="flex size-5 items-center justify-center rounded-full bg-[#C9B4FF] text-ink"><Check /></span>{c}
+                <span className="flex size-5 items-center justify-center rounded-full bg-[#C9B4FF] text-[#111]"><Check /></span>{c}
               </div>
             ))}
           </div>
@@ -68,7 +68,7 @@ export function ToolkitTabs({ t, side }: { t: T; side: 'couples' | 'pros' }) {
                   </span>
                   {l}
                 </span>
-                <span className="rounded-full bg-[#F5F5F7] px-2.5 py-1 text-[11px] text-ink">{t.crews.view}</span>
+                <span className="rounded-full bg-[#F5F5F7] px-2.5 py-1 text-[11px] text-[#111]">{t.crews.view}</span>
               </div>
             ))}
           </div>
@@ -88,7 +88,7 @@ export function ToolkitTabs({ t, side }: { t: T; side: 'couples' | 'pros' }) {
             </p>
             <div className="mt-4 flex items-center justify-between gap-2">
               <span className="rounded-lg bg-[#3A3A3C] px-2 py-1 text-[11px]">{t.brief.rate}</span>
-              <span className="rounded-full bg-[#F5F5F7] px-2.5 py-1 text-[11px] text-ink">{t.brief.cta}</span>
+              <span className="rounded-full bg-[#F5F5F7] px-2.5 py-1 text-[11px] text-[#111]">{t.brief.cta}</span>
             </div>
           </div>
         </Phone>
@@ -98,7 +98,7 @@ export function ToolkitTabs({ t, side }: { t: T; side: 'couples' | 'pros' }) {
       title: t.pay.title, body: t.pay.body,
       screen: (
         <Phone>
-          <div className="rounded-2xl bg-[#ECE0FF] p-4 text-ink">
+          <div className="rounded-2xl bg-[#ECE0FF] p-4 text-[#111]">
             <div className="text-[12px] text-[#5E5470]">{t.pay.label}</div>
             <div className="text-[30px] font-semibold tracking-[-0.03em]">{t.pay.amount}</div>
             <div className="mt-2 flex justify-between rounded-[10px] bg-white px-2.5 py-2 text-[12px]"><span>{t.pay.who}</span><span>{t.pay.date}</span></div>

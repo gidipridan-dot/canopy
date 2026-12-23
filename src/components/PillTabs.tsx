@@ -34,7 +34,7 @@ export function PillTabs({
     <div ref={track} role="tablist" className={`no-scrollbar relative inline-flex max-w-full gap-1 overflow-x-auto rounded-full bg-pill p-1.5 ${className}`}>
       <span
         aria-hidden="true"
-        className="pill-glide pointer-events-none absolute left-0 top-0 rounded-full bg-white shadow-[0_1px_2px_rgb(0_0_0/0.06),0_6px_18px_rgb(0_0_0/0.08)]"
+        className="pill-glide pointer-events-none absolute left-0 top-0 rounded-full bg-raised shadow-[0_1px_2px_rgb(0_0_0/0.06),0_6px_18px_rgb(0_0_0/0.08)]"
         style={box ? { width: box.w, height: box.h, translate: `${box.x}px ${box.y}px` } : { opacity: 0 }}
       />
       {labels.map((label, i) => (
