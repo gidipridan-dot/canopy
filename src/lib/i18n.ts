@@ -286,7 +286,7 @@ const he: Dict = {
     description: 'מקום אחד למצוא, להזמין ולנהל את כל הצוות של החתונה. עולים לאוויר בתל אביב.',
   },
   nav: { how: 'איך זה עובד', pros: 'לספקים', join: 'הצטרפו לרשימת ההמתנה', joinShort: 'הצטרפו', other: 'English', otherLabel: 'View the site in English' },
-  audience: { label: 'בחרו את הצד שלכם ב-Canopy', couples: 'מתחתנים', pros: 'לספקים' },
+  audience: { label: 'בחרו את הצד שלכם ב-Canopy', couples: 'מתחתנים', pros: 'ספקים' },
   hero: {
     title: 'כל הצוות של החתונה שלכם, תחת חופה אחת.',
     before: 'כאן תמצאו',
